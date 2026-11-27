@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#fffbff", "on-surface-variant": "#524345", "surface-container-highest": "#f3dfd2", "error": "#ba1a1a", "on-error-container": "#93000a", "background": "#fff8f5", "tertiary-fixed-dim": "#b9ccad", "on-primary": "#ffffff", "error-container": "#ffdad6", "surface": "#fff8f5", "primary-fixed": "#ffd9dd", "tertiary-fixed": "#d5e8c8", "on-secondary": "#ffffff", "secondary": "#705b42", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#70343e", "on-secondary-fixed": "#271906", "on-secondary-fixed-variant": "#57432c", "on-tertiary-fixed-variant": "#3b4b34", "surface-dim": "#ebd6ca", "primary": "#8a4853", "inverse-surface": "#3a2e25", "tertiary-container": "#687a5f", "on-background": "#241912", "primary-fixed-dim": "#ffb2bc", "tertiary": "#506148", "surface-tint": "#8c4b55", "surface-container": "#ffeadd", "secondary-fixed-dim": "#dec2a4", "on-secondary-container": "#766148", "inverse-on-surface": "#ffede3", "on-error": "#ffffff", "secondary-fixed": "#fbdebe", "on-surface": "#241912", "on-tertiary-fixed": "#111f0b", "surface-container-high": "#f9e4d7", "surface-container-low": "#fff1e9", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#3a0915", "outline": "#857374", "surface-bright": "#fff8f5", "surface-variant": "#f3dfd2", "secondary-container": "#fbdebe", "inverse-primary": "#ffb2bc", "on-tertiary-container": "#f8ffef", "outline-variant": "#d7c1c3", "primary-container": "#a6606b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "1.5rem", "margin": "1.25rem", "margin-mobile": "1rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-mobile": "0.75rem", "space-md": "1rem", "gutter": "1rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Libre Caslon Text"], "body-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Libre Caslon Text"], "headline-sm": ["Libre Caslon Text"], "display": ["Libre Caslon Text"], "label-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }], "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "400" }], "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(73,60,51,0.05)]"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center min-w-0 flex-1"><button aria-label="Geri Dön veya İptal" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full hover:bg-surface-container active:scale-95 transition-all text-on-surface flex-shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-1">Sticker Ve Süs Kütüphanesi</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Kaydet veya Kapat" class="min-h-[38px] px-space-md flex items-center justify-center rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-[0_2px_8px_rgba(138,72,83,0.25)] hover:bg-primary-container active:scale-95 transition-all" onclick="history.back()">Bitti</button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface px-margin-mobile"><div class="flex flex-col w-full pb-28">
+<!-- Arama ve Filtreleme Bölümü -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<!-- Debossed Arama Kutusu -->
+<div class="relative w-full flex items-center">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-11 pl-10 pr-10 rounded-full bg-surface-container-high text-on-surface placeholder:text-outline font-body-sm text-body-sm shadow-[inset_0_1px_3px_rgba(73,60,51,0.08)] outline-none focus:bg-surface-container-lowest transition-all" placeholder="Sticker, mühür, bant veya çerçeve ara..." type="search"/>
+<button aria-label="Filtre Seçenekleri" class="absolute right-2 w-7 h-7 flex items-center justify-center rounded-full text-secondary hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Kategori Hapları (Yatay Kaydırma) -->
+<div class="flex items-center gap-space-xs overflow-x-auto py-1 -mx-margin-mobile px-margin-mobile no-scrollbar">
+<button class="px-space-md py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-[0_2px_8px_rgba(138,72,83,0.25)] flex-shrink-0 transition-transform active:scale-95">
+        Tümü (48)
+      </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shadow-sm flex-shrink-0 transition-all active:scale-95">
+        Romantik &amp; Aşk
+      </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shadow-sm flex-shrink-0 transition-all active:scale-95">
+        Doğa &amp; Botanik
+      </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shadow-sm flex-shrink-0 transition-all active:scale-95">
+        Seyahat &amp; Biletler
+      </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shadow-sm flex-shrink-0 transition-all active:scale-95">
+        Washi Bantlar
+      </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shadow-sm flex-shrink-0 transition-all active:scale-95">
+        Kâğıt Çerçeveler
+      </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shadow-sm flex-shrink-0 transition-all active:scale-95">
+        Damgalar &amp; Mühürler
+      </button>
+</div>
+</section>
+<!-- Son Kullanılanlar & Favoriler Hızlı Erişim -->
+<section class="mt-space-md">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<h2 class="font-title-md text-title-md text-on-surface">Son Kullanılanlar</h2>
+</div>
+<button class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors">Tüm Geçmiş</button>
+</div>
+<!-- Çift Dikişli/Tepsili Tepsi Rafı -->
+<div class="bg-surface-container-low rounded-xl p-3 shadow-[0_2px_10px_rgba(73,60,51,0.05)]">
+<div class="grid grid-cols-4 gap-2">
+<!-- 1. Kalp Mühür -->
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-lowest shadow-[0_3px_8px_rgba(73,60,51,0.06)] active:scale-90 transition-all" onclick="openPreviewModal('Kırmızı Balmumu Kalp Mührü', 'Kabartmalı El Mührü', 'Klasik eritilmiş İtalyan balmumu tekniği ile basılmış, narin kalp monogram kabartması.', 'favorite')">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-[inset_2px_2px_4px_rgba(255,255,255,0.4),inset_-2px_-2px_4px_rgba(0,0,0,0.25),0_4px_8px_rgba(138,72,83,0.35)] -rotate-3 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface mt-1.5 truncate max-w-full">Kalp Mühür</span>
+</button>
+<!-- 2. Zeytin Dalı -->
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-lowest shadow-[0_3px_8px_rgba(73,60,51,0.06)] active:scale-90 transition-all" onclick="openPreviewModal('Preslenmiş Zeytin Yaprağı', 'Kurutulmuş Botanik', 'Ege bahçelerinden toplanıp parşömen sayfaları arasında aylarca bekletilmiş organik zeytin dalı dokusu.', 'eco')">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center shadow-[inset_2px_2px_4px_rgba(255,255,255,0.3),inset_-2px_-2px_3px_rgba(0,0,0,0.2),0_3px_6px_rgba(80,97,72,0.25)] rotate-2 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-on-tertiary-container text-[24px]">eco</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface mt-1.5 truncate max-w-full">Zeytin Dalı</span>
+</button>
+<!-- 3. Retro Posta Damgası -->
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-lowest shadow-[0_3px_8px_rgba(73,60,51,0.06)] active:scale-90 transition-all" onclick="openPreviewModal('1974 Posta Damgası', 'Mürekkep İzi', '1974 tarihli nostaljik posta mührü, kâğıt liflerine işlemiş soluk sepia tonlu damga mürekkebi.', 'markunread_mailbox')">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center shadow-[inset_1px_1px_3px_rgba(255,255,255,0.5),0_3px_6px_rgba(112,91,66,0.2)] -rotate-6 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-[22px]">markunread_mailbox</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface mt-1.5 truncate max-w-full">Damga</span>
+</button>
+<!-- 4. Dantel Washi Bant -->
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-lowest shadow-[0_3px_8px_rgba(73,60,51,0.06)] active:scale-90 transition-all" onclick="openPreviewModal('Dantel Washi Şerit', 'Keten Washi Bant', 'Yarı saydam pirinç kâğıdından el dokuma dantel desenli, yırtık lif kenarlı yapışkan şerit.', 'texture')">
+<div class="w-12 h-12 rounded-full bg-surface-dim flex items-center justify-center shadow-[inset_1px_1px_2px_rgba(255,255,255,0.6),0_3px_6px_rgba(73,60,51,0.15)] rotate-3 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-secondary text-[22px]">texture</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface mt-1.5 truncate max-w-full">Dantel Bant</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Koleksiyon Vitrini -->
+<div class="mt-space-lg flex flex-col gap-space-lg">
+<!-- Koleksiyon 1: Bozcaada & Ege Rüzgârı -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-4 shadow-[0_6px_16px_-2px_rgba(73,60,51,0.07)] relative">
+<!-- Washi Bant Köşe Süsü -->
+<div class="absolute -top-2 left-6 w-16 h-4 bg-secondary-fixed/70 backdrop-blur-xs rounded-xs rotate-[-2deg] shadow-sm pointer-events-none"></div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Doğal &amp; Efemera Koleksiyonu</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Bozcaada &amp; Ege Rüzgârı</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">4 Parça</span>
+</div>
+<!-- Efemera İllüstrasyon / Kart Görseli -->
+<div class="w-full h-36 rounded-lg overflow-hidden relative shadow-inner mb-3">
+<div class="w-full h-full bg-cover bg-center" data-alt="Warm sunlight on a rustic wooden desk with vintage Greek island ferry tickets, pressed dried wild thyme sprigs, polished sea shells, and a warm ceramic plate with soft shadows in dusty rose and warm beige tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuACWJJAqut3oT3uqcp0CuiK-jikYnx_XVOVhv52T2NnIrk6TLnhDXFAaMsJzdcxp5GsI6V1RvA0vSQj4Uvf7i-gCASookzfq_NgjW4N3gjTCJloqckKlTr38p03R_CJf28j4xRTihr-wNxm3UARefLNxf5BfwbrHm0t0AEmlD7aFIvoslu113vaFXNLlrIuZu2ZvOIXby_Lvwwb55xQwT5Hf6Hy0-HSDUizVjbaiGuZ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 via-transparent to-transparent flex items-end p-2.5">
+<p class="font-body-sm text-body-sm text-inverse-on-surface italic">"Tuzlu rüzgâr, kekik kokusu ve feribot biletleri..."</p>
+</div>
+</div>
+<!-- Sticker Izgarası (Die-cut beyaz kenarlı efekt) -->
+<div class="grid grid-cols-4 gap-2">
+<div class="flex flex-col items-center bg-surface-container-low p-2 rounded-lg cursor-pointer hover:bg-surface-container active:scale-95 transition-all" onclick="openPreviewModal('Kurutulmuş Kekik Dalı', 'Ege Florası', 'Güneşte kurutulmuş kekik sapı, sayfa arkasına preslenmeye hazır narin lifler.', 'spa')">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-[0_2px_4px_rgba(73,60,51,0.1)] -rotate-3">
+<span class="material-symbols-outlined text-tertiary text-[22px]">spa</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Kekik</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-low p-2 rounded-lg cursor-pointer hover:bg-surface-container active:scale-95 transition-all" onclick="openPreviewModal('Deniz Kabuğu Kil Sticker', 'Kabartmalı Seramik', 'Doğal kilden elde şekillendirilmiş, mat sırlı minyatür sedef kabuk rölyefi.', 'water_drop')">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-[0_2px_4px_rgba(73,60,51,0.1)] rotate-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">water_drop</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Kabuk</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-low p-2 rounded-lg cursor-pointer hover:bg-surface-container active:scale-95 transition-all" onclick="openPreviewModal('Vintage Fener Damgası', 'Ahşap Oyma Mühür', 'Polente Feneri silüetine sahip, hafif eskitilmiş deniz feneri mürekkep damgası.', 'lighthouse')">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-[0_2px_4px_rgba(73,60,51,0.1)] -rotate-6">
+<span class="material-symbols-outlined text-primary text-[22px]">qr_code</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Fener</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-low p-2 rounded-lg cursor-pointer hover:bg-surface-container active:scale-95 transition-all" onclick="openPreviewModal('Ada Vapur Bileti (1988)', 'Vintage Kağıt Efemera', 'Kuşe karton üzerine tipografik baskı yapılmış nostaljik Ege seferi bileti kupürü.', 'confirmation_number')">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-[0_2px_4px_rgba(73,60,51,0.1)] rotate-4">
+<span class="material-symbols-outlined text-on-surface-variant text-[22px]">confirmation_number</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Bilet</span>
+</div>
+</div>
+</div>
+<!-- Koleksiyon 2: Mum Mühürler & İnciler (Claymorphism & Foil Accent) -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-4 shadow-[0_6px_16px_-2px_rgba(73,60,51,0.07)] relative">
+<div class="absolute -top-2 right-8 w-14 h-4 bg-primary-fixed/60 backdrop-blur-xs rounded-xs rotate-[3deg] shadow-sm pointer-events-none"></div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Mühür &amp; Madalyonlar</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mum Mühürler &amp; İnciler</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Özel Kabartma</span>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-2">
+<!-- Bordo Balmumu S&C -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col items-center text-center cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('Bordo Balmumu Mühür (S&amp;C)', 'Özel Monogram', 'İki ismin zarif harflerini taşıyan, damla eriyikli kraliyet bordo mumu.', 'local_florist')">
+<div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-[inset_3px_3px_5px_rgba(255,255,255,0.4),inset_-3px_-3px_5px_rgba(0,0,0,0.3),0_6px_12px_rgba(138,72,83,0.3)]">
+<span class="font-headline-sm text-headline-sm text-on-primary italic font-serif">S&amp;C</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mt-2 truncate w-full">Bordo Mum</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Monogram Seri</span>
+</div>
+<!-- Altın Varak Yıldız Mühür -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col items-center text-center cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('Altın Varak Yıldız Mührü', 'Metalik Rölyef', 'Antik sarı altın folyoyla sıcak baskılanmış gökyüzü pusula yıldızı.', 'hotel_class')">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center shadow-[inset_2px_2px_4px_rgba(255,255,255,0.8),inset_-2px_-2px_4px_rgba(112,91,66,0.35),0_6px_12px_rgba(112,91,66,0.2)]">
+<span class="material-symbols-outlined text-secondary text-[28px]" style="font-variation-settings: 'FILL' 1;">hotel_class</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mt-2 truncate w-full">Altın Yıldız</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Folyolu Damga</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Pembe Gül Mühür -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center gap-3 cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('Pudra Gül Balmumu', 'Kabartmalı Mühür', 'Taze gül taç yaprakları motifli, soft mat dokulu pastel pembe mühür.', 'filter_vintage')">
+<div class="w-10 h-10 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center shadow-[inset_2px_2px_3px_rgba(255,255,255,0.4),0_3px_6px_rgba(166,96,107,0.3)]">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">filter_vintage</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Gül Mührü</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pudra Pembe</p>
+</div>
+</div>
+<!-- İpek Kurdele Bağı -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center gap-3 cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('Ham İpek Kurdele Bağı', 'Kumaş Detayı', 'Pudra tonlarında ham dokunmuş ipek kurdele fiyonk detayı.', 'bookmarks')">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center shadow-[0_2px_5px_rgba(73,60,51,0.1)]">
+<span class="material-symbols-outlined text-primary text-[20px]">bookmarks</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">İpek Kurdele</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Düğümlü Fiyonk</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Koleksiyon 3: Washi Bant Ruloları -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-4 shadow-[0_6px_16px_-2px_rgba(73,60,51,0.07)]">
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Japon Pirinç Kâğıdı</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Washi Bant Ruloları</h3>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline">Tüm Bantlar</button>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Bant 1: Çiçekli Keten -->
+<div class="relative h-12 rounded-md bg-surface-container-high overflow-hidden flex items-center px-4 justify-between cursor-pointer hover:opacity-95 shadow-sm transition-all group" onclick="openPreviewModal('Çiçekli Keten Washi Bant', 'Doğal Lifli Bant', 'Kır papatyaları ve yabani çan çiçekleri deseniyle süslenmiş mat dokulu washi şeridi.', 'auto_stories')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">spa</span>
+<span class="font-label-lg text-label-lg text-on-surface">Çiçekli Keten Şerit</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container-lowest/80 px-2 py-0.5 rounded-full">Kullan</span>
+<!-- Saydam Lif Dokusu Efekti -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"></div>
+</div>
+<!-- Bant 2: Altın Çizgili Kraft -->
+<div class="relative h-12 rounded-md bg-secondary-container overflow-hidden flex items-center px-4 justify-between cursor-pointer hover:opacity-95 shadow-sm transition-all group" onclick="openPreviewModal('Altın Çizgili Kraft Bant', 'Metalik Varaklı', 'Geri dönüştürülmüş ham kraft dokusu üzerinde ince yaldızlı altın şeritler.', 'linear_scale')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px]">linear_scale</span>
+<span class="font-label-lg text-label-lg text-on-secondary-container">Altın Yaldızlı Kraft</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-secondary-container bg-surface-container-lowest/80 px-2 py-0.5 rounded-full">Kullan</span>
+</div>
+<!-- Bant 3: Şeffaf Kareli Notik Bant -->
+<div class="relative h-12 rounded-md bg-tertiary-fixed overflow-hidden flex items-center px-4 justify-between cursor-pointer hover:opacity-95 shadow-sm transition-all group" onclick="openPreviewModal('Şeffaf Kareli Washi', 'Minimalist Kılavuz', 'Teknik defter sayfalarından esinlenilmiş, soluk zeytin yeşili milimetrik kareli bant.', 'grid_on')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[20px]">grid_on</span>
+<span class="font-label-lg text-label-lg text-on-tertiary-fixed">Soluk Yeşil Kareli Şerit</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed bg-surface-container-lowest/80 px-2 py-0.5 rounded-full">Kullan</span>
+</div>
+</div>
+</div>
+<!-- Koleksiyon 4: Fotoğraf Çerçeveleri & Köşelikler -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-4 shadow-[0_6px_16px_-2px_rgba(73,60,51,0.07)]">
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Kâğıt &amp; Kenarlıklar</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Fotoğraf Çerçeveleri</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">4 Stil</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Polaroid Çerçeve -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col items-center cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('Klasik Polaroid Çerçeve', 'Vintage Fotoğraf Formatı', 'Geniş alt not payı ve hafif krem renkli kalın mukavva kenarlığı ile 1:1 kare fotoğraf yuvası.', 'crop_portrait')">
+<div class="w-full h-24 bg-surface-container-lowest rounded-sm p-1.5 pb-4 shadow-sm flex flex-col items-center justify-center -rotate-1">
+<div class="w-full h-full bg-surface-dim rounded-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[24px]">image</span>
+</div>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-2">Klasik Polaroid</p>
+</div>
+<!-- 35mm Film Negatifi -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col items-center cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('35mm Film Şeridi', 'Nostaljik Negatif', 'Perforaj delikleri ve film numaraları ile otantik analog kamera karesi dokusu.', 'movie')">
+<div class="w-full h-24 bg-inverse-surface rounded-sm p-2 flex flex-col justify-between shadow-sm rotate-1">
+<div class="flex justify-between w-full px-1">
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+</div>
+<div class="w-full h-11 bg-surface-container/20 rounded-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-inverse-on-surface/50 text-[20px]">camera_roll</span>
+</div>
+<div class="flex justify-between w-full px-1">
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+<span class="w-1.5 h-1.5 rounded-xs bg-surface-container-low"></span>
+</div>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-2">35mm Film</p>
+</div>
+<!-- Tırtıklı Kartpostal -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col items-center cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('Tırtıklı Kartpostal Kenarı', 'El Yapımı Deckle Kenar', 'Eski posta kartlarının kenar makasıyla kesilmiş tırtıklı, nostaljik dokusu.', 'mail')">
+<div class="w-full h-24 bg-surface-container-lowest rounded-sm border-dashed border-2 border-outline-variant p-2 flex items-center justify-center -rotate-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">local_post_office</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-2">Kartpostal Kenarı</p>
+</div>
+<!-- Fotoğraf Köşeliği -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col items-center cursor-pointer hover:bg-surface-container transition-all" onclick="openPreviewModal('Nostaljik Fotoğraf Köşeliği', 'Kollajen &amp; Deri Köşelik', '1920’ler aile albümlerinde fotoğrafları albüm yaprağına tutturan üçgen siyah köşelik takımı.', 'aspect_ratio')">
+<div class="w-full h-24 bg-surface-container-lowest rounded-sm p-3 relative flex items-center justify-center rotate-2">
+<div class="absolute top-1 left-1 w-3 h-3 bg-secondary rounded-tl-xs"></div>
+<div class="absolute top-1 right-1 w-3 h-3 bg-secondary rounded-tr-xs"></div>
+<div class="absolute bottom-1 left-1 w-3 h-3 bg-secondary rounded-bl-xs"></div>
+<div class="absolute bottom-1 right-1 w-3 h-3 bg-secondary rounded-br-xs"></div>
+<span class="material-symbols-outlined text-outline text-[22px]">photo_camera</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-2">Vintage Köşelik</p>
+</div>
+</div>
+</div>
+</div>
+<!-- STICKER DETAY & ÖNİZLEME MODALI (Etkileşimli Panel) -->
+<div class="fixed inset-0 z-50 flex items-end justify-center bg-inverse-surface/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none p-margin-mobile" id="sticker-modal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 shadow-[0_20px_35px_-5px_rgba(73,60,51,0.25)] flex flex-col transform translate-y-8 transition-transform duration-300 relative" id="modal-card">
+<!-- Kapatma Düğmesi -->
+<button aria-label="Kapat" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" onclick="closePreviewModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<!-- Üst Gösterge / Tutamaç Çubuğu -->
+<div class="w-10 h-1 bg-outline-variant/60 rounded-full mx-auto mb-4"></div>
+<!-- Sticker 3D Teşhir Sahnesi -->
+<div class="w-full h-44 rounded-xl bg-surface-container-low flex flex-col items-center justify-center relative overflow-hidden shadow-inner mb-4">
+<!-- Arka Plan Keten & Güneş Işıltısı -->
+<div class="absolute inset-0 bg-radial from-surface-container-lowest to-surface-container-low opacity-70"></div>
+<!-- Dinamik İkon / 3D Rozet Alanı -->
+<div class="relative z-10 w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-[inset_4px_4px_8px_rgba(255,255,255,0.45),inset_-4px_-4px_8px_rgba(0,0,0,0.35),0_12px_24px_rgba(138,72,83,0.35)] transition-all" id="modal-sticker-badge">
+<span class="material-symbols-outlined text-on-primary text-[48px]" id="modal-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Gerçekçi Işık Yansıması & Minik Çıkartma Etiketi -->
+<div class="relative z-10 mt-3 px-3 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs shadow-xs">
+<span class="font-label-sm text-label-sm text-secondary" id="modal-badge-tag">Kabartmalı El Mührü</span>
+</div>
+</div>
+<!-- Bilgi Başlıkları -->
+<div class="flex flex-col mb-4">
+<h4 class="font-headline-md text-headline-md text-on-surface" id="modal-title">Kırmızı Balmumu Kalp Mührü</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1" id="modal-desc">Klasik eritilmiş İtalyan balmumu tekniği ile basılmış, narin kalp monogram kabartması ve parlak sırlı yüzey dokusu.</p>
+</div>
+<!-- Eylem Butonları -->
+<div class="flex items-center gap-space-sm pt-2">
+<button class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary hover:text-primary active:scale-95 transition-all shadow-sm flex-shrink-0" id="favorite-btn" onclick="toggleFavorite()">
+<span class="material-symbols-outlined text-[24px]" id="fav-icon">bookmark</span>
+</button>
+<button class="flex-1 h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-[0_4px_12px_rgba(138,72,83,0.35)] hover:bg-primary-container active:scale-95 flex items-center justify-center gap-2 transition-all" onclick="applyToJournal()">
+<span class="material-symbols-outlined text-[20px]">ink_pen</span>
+<span>Deftere Yapıştır</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Başarı Toast Bildirimi -->
+<div class="fixed top-20 inset-x-margin z-50 pointer-events-none transform -translate-y-6 opacity-0 transition-all duration-300 flex items-center justify-center" id="toast-notification">
+<div class="px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="toast-message">Sticker günlüğe yapıştırıldı!</span>
+</div>
+</div>
+</div>
+<script>
+  let isFavorited = false;
+
+  function openPreviewModal(title, tag, description, iconName) {
+    const modal = document.getElementById('sticker-modal');
+    const modalCard = document.getElementById('modal-card');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBadgeTag = document.getElementById('modal-badge-tag');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalIcon = document.getElementById('modal-icon');
+
+    modalTitle.textContent = title;
+    modalBadgeTag.textContent = tag;
+    modalDesc.textContent = description;
+    modalIcon.textContent = iconName;
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modalCard.classList.remove('translate-y-8');
+  }
+
+  function closePreviewModal() {
+    const modal = document.getElementById('sticker-modal');
+    const modalCard = document.getElementById('modal-card');
+
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modalCard.classList.add('translate-y-8');
+  }
+
+  function toggleFavorite() {
+    isFavorited = !isFavorited;
+    const favIcon = document.getElementById('fav-icon');
+    const favBtn = document.getElementById('favorite-btn');
+
+    if (isFavorited) {
+      favIcon.style.fontVariationSettings = "'FILL' 1";
+      favBtn.classList.add('text-primary');
+      showToast('Favori süslemelerine kaydedildi.');
+    } else {
+      favIcon.style.fontVariationSettings = "'FILL' 0";
+      favBtn.classList.remove('text-primary');
+      showToast('Favorilerden kaldırıldı.');
+    }
+  }
+
+  function applyToJournal() {
+    closePreviewModal();
+    const title = document.getElementById('modal-title').textContent;
+    showToast(`"${title}" defter sayfana iliştirildi.`);
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toast-notification');
+    const toastText = document.getElementById('toast-message');
+    toastText.textContent = message;
+
+    toast.classList.remove('-translate-y-6', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+      toast.classList.add('-translate-y-6', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 2400);
+  }
+
+  // Modal dışı dokunuşla kapatma
+  document.getElementById('sticker-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closePreviewModal();
+    }
+  });
+</script></main></body></html>

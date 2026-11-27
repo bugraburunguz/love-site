@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-highest":"#f3dfd2","error":"#ba1a1a","primary":"#8a4853","error-container":"#ffdad6","secondary-fixed":"#fbdebe","on-primary-container":"#fffbff","surface-container":"#ffeadd","on-surface":"#241912","inverse-primary":"#ffb2bc","on-tertiary-fixed-variant":"#3b4b34","tertiary":"#506148","on-error-container":"#93000a","on-surface-variant":"#524345","outline-variant":"#d7c1c3","on-secondary-fixed":"#271906","on-background":"#241912","inverse-on-surface":"#ffede3","surface":"#fff8f5","outline":"#857374","on-secondary":"#ffffff","on-tertiary":"#ffffff","primary-fixed":"#ffd9dd","secondary-fixed-dim":"#dec2a4","on-primary":"#ffffff","surface-container-lowest":"#ffffff","primary-fixed-dim":"#ffb2bc","tertiary-container":"#687a5f","surface-variant":"#f3dfd2","secondary-container":"#fbdebe","surface-container-high":"#f9e4d7","on-tertiary-fixed":"#111f0b","surface-bright":"#fff8f5","surface-tint":"#8c4b55","primary-container":"#a6606b","surface-dim":"#ebd6ca","inverse-surface":"#3a2e25","background":"#fff8f5","on-primary-fixed-variant":"#70343e","secondary":"#705b42","surface-container-low":"#fff1e9","on-primary-fixed":"#3a0915","on-secondary-container":"#766148","tertiary-fixed-dim":"#b9ccad","on-secondary-fixed-variant":"#57432c","on-error":"#ffffff","on-tertiary-container":"#f8ffef","tertiary-fixed":"#d5e8c8"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"gutter-mobile":"0.75rem","margin":"1.25rem","space-lg":"1.5rem","space-xs":"0.25rem","margin-mobile":"1rem","gutter":"1rem","space-md":"1rem","space-xl":"2rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Libre Caslon Text"],"body-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"display":["Libre Caslon Text"],"headline-md":["Libre Caslon Text"],"headline-lg":["Libre Caslon Text"]},fontSize:{"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"label-lg":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"26px",fontWeight:"400"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"400"}],"body-md":["14px",{lineHeight:"22px",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"500"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"0.01em",fontWeight:"600"}],"display":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",fontWeight:"400"}],"headline-lg":["30px",{lineHeight:"38px",letterSpacing:"-0.01em",fontWeight:"400"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_10px_rgba(36,25,18,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back_ios_new</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate pr-space-xs">Fiziksel Baskı &amp; Sipariş</h1></div><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full"><span class="material-symbols-outlined text-[22px]">close</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-12">
+<div class="px-margin pt-space-md flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-1.5 self-start px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Özel Seri Atölye Baskısı</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Fiziksel Deftere Dönüştür</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+      Dijitalde biriktirdiğiniz 48 sayfalık ortak anı defteriniz; asitsiz pamuk kâğıda, altın varak ve el yapımı dikişli ciltleme ile nesiller boyu saklanacak bir hatıraya dönüşsün.
+    </p>
+</div>
+<div class="mt-space-lg px-margin">
+<div class="relative w-full rounded-xl bg-surface-container-low p-space-md shadow-sm overflow-hidden flex flex-col items-center">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-primary/5 pointer-events-none"></div>
+<div class="relative w-64 h-80 my-2 flex items-center justify-center">
+<div class="absolute -top-3 left-10 w-16 h-4 bg-secondary-fixed/50 backdrop-blur-xs rotate-[-3deg] rounded-sm z-20 pointer-events-none shadow-xs"></div>
+<div class="relative w-52 h-72 rounded-lg bg-surface-container-highest shadow-xl transition-all duration-300 transform rotate-[-1.5deg] flex flex-col p-4 justify-between overflow-hidden" id="book-mockup">
+<div class="absolute left-0 top-0 bottom-0 w-3.5 bg-surface-dim/80 flex flex-col justify-around py-3 items-center shadow-inner">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary/30"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary/30"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary/30"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary/30"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary/30"></span>
+</div>
+<div class="pl-4 pt-4 flex flex-col items-center text-center">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2 shadow-xs">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">book_2</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary opacity-75">Cilt I • 2021-2024</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1" id="mockup-monogram">S &amp; C</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mt-0.5" id="mockup-subtitle">Bizim Hikâyemiz</p>
+</div>
+<div class="pl-4 pb-2 flex flex-col items-center gap-1.5">
+<div class="h-0.5 w-12 bg-outline-variant/60"></div>
+<span class="font-label-sm text-[10px] text-secondary tracking-wider uppercase">Atölye Mühürlü</span>
+</div>
+<div class="absolute top-0 right-7 w-3.5 h-24 bg-primary shadow-md transition-colors duration-300 rounded-b-xs" id="mockup-ribbon"></div>
+</div>
+<div class="absolute -right-1 bottom-4 w-7 h-60 bg-surface-container rounded-r-md shadow-md -z-10 flex flex-col justify-between py-2">
+<div class="w-full h-px bg-outline-variant/40"></div>
+<div class="w-full h-px bg-outline-variant/40"></div>
+<div class="w-full h-px bg-outline-variant/40"></div>
+</div>
+</div>
+<div class="w-full mt-space-sm pt-space-sm flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center">İpek Ayraç Kurdele Rengi</span>
+<div class="flex items-center justify-center gap-3">
+<button aria-label="Gül Kurusu" class="ribbon-btn w-7 h-7 rounded-full bg-primary ring-2 ring-primary ring-offset-2 transition-transform transform scale-110 flex items-center justify-center" onclick="setRibbonColor('#8a4853', this)">
+<span class="material-symbols-outlined text-on-primary text-[14px]">check</span>
+</button>
+<button aria-label="Bordo" class="ribbon-btn w-7 h-7 rounded-full bg-[#571f25] transition-transform hover:scale-105" onclick="setRibbonColor('#571f25', this)"></button>
+<button aria-label="Adaçayı Yeşili" class="ribbon-btn w-7 h-7 rounded-full bg-tertiary transition-transform hover:scale-105" onclick="setRibbonColor('#506148', this)"></button>
+<button aria-label="Gece Laciverti" class="ribbon-btn w-7 h-7 rounded-full bg-[#203348] transition-transform hover:scale-105" onclick="setRibbonColor('#203348', this)"></button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-lg px-margin flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Cilt ve Doku Seçimi</h3>
+<span class="font-label-sm text-label-sm text-secondary">3 Farklı Doku</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="cover-card cursor-pointer p-space-md rounded-xl bg-surface-container-high shadow-xs transition-all flex items-start gap-space-md" onclick="selectCover(this, 'Doğal Keten &amp; Altın Varak', 'S &amp; C', 'Bizim Hikâyemiz', '#f3dfd2')">
+<div class="relative w-16 h-20 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A macro detailed photography shot of warm ivory textured natural linen book cover with embossed reflective gold foil letters, soft ambient studio lighting, artisanal tactile aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXVj3-uCt1R9ApoGnvIiVt6DIe_q2zs2ZGDiAsdfR5bIcvqxcbKjgi_MlRK70McG4ZXfzEjyklzxtc8ZuoTdMdqlgmIs-5bR1LpZlGbreEzO15jjbB6X2a94sGOgehiTng7FD8URQ32qxqJ5WLIOAqoUKTqPV0Q5Eu7VgaKnTo1FZGBBNrlmIVbf5Clu3bTc6M3fG0j-eGrs2LTVDvoog3I6esL9rZI6cNROALSPVy"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Doğal Keten &amp; Altın Varak</h4>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">
+            Dokulu fildişi keten kumaş, kapağa sıcak preslenmiş 'S&amp;C - Bizim Hikâyemiz' altın monogramı.
+          </p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px]">Popüler Tercih</span>
+</div>
+</div>
+</div>
+<div class="cover-card cursor-pointer p-space-md rounded-xl bg-surface-container-low shadow-xs transition-all flex items-start gap-space-md" onclick="selectCover(this, 'Kabartma Sıcak Deri', 'S &amp; C', 'Hatıra Defteri', '#ebd6ca')">
+<div class="relative w-16 h-20 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Close up photography of rich vintage deep burgundy leather journal cover with blind debossed ornamental typography, handcrafted leather patina, warm warm tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiZCUHm_D5EUZpdj4JOlaEcvA9Kj4RynGSO1fk8dZ24pJJ4KbftkJTUmQxyuF4FqZLYFbsEQnBSYdht45rmvm3BdHc1yZEaGXCAClbYePRLCskNsYpJJd5au7PnasxfbSJ-E2weZMbL2EeYHo7fLay0WOPF9VNB8mUu8x_dmifQ0uxMv3Hogjg_kdZTSe8xYhNJX3AEkf1MOdM70Vyxrg8VKNpv_lATnYfCbplMNXw"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Kabartma Sıcak Deri</h4>
+<span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">
+            Zamanla patinası derinleşen bordo İtalyan vintage deri ve el sıcak baskı gofre kabartma.
+          </p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-[10px]">Klasik Vintage</span>
+</div>
+</div>
+</div>
+<div class="cover-card cursor-pointer p-space-md rounded-xl bg-surface-container-low shadow-xs transition-all flex items-start gap-space-md" onclick="selectCover(this, 'Geri Dönüşümlü Rustik Kraft', 'S &amp; C', 'Özel Anlar', '#fbdebe')">
+<div class="relative w-16 h-20 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Artisanal macro photo of heavy unbleached kraft cardboard paper with visible organic plant fibers and dark espresso foil letterpress stamped logo, minimalist modern craft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALr9FZO74_1ucNom2m4J87_xO527oNnHHC0bfZlv4HUkoZRy9qJDC_wFnrfxhs6tNFF2xO0IMpFjeBdEWA21fEStKjySDkL9HZZSiRwBQNA1PBuhLQQDIK8Kap8vP9L0ZyDz8sQfDz5MUif-WMr-J2puGVWnYPN9RdOJD-M405n-rMSWCr81ZjI6mpcn6dI2nbST6DjC96zuxuxX5NYuEKojsJ7-l7sU_I-N14I_n5"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Geri Dönüşümlü Kraft</h4>
+<span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">
+            Doğal botanik lifli rustik kalın mukavva, minimalist espresso tonunda harf presi.
+          </p>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-[10px]">Ekolojik Pamuk</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-lg px-margin flex flex-col gap-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Kâğıt &amp; Baskı Kalitesi</h3>
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-xs flex flex-col gap-space-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-title-md text-title-md text-on-surface">170 gr Munken Pure</h4>
+<span class="px-1.5 py-0.2 rounded-xs bg-tertiary/10 text-tertiary font-label-sm text-[10px]">100 Yıl Solmaz</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            İsveç üretimi, asitsiz fildişi pamuk kâğıt. Renk doygunluğunu bozmadan fotoğrafların sıcaklığını ilk günkü gibi muhafaza eder.
+          </p>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">photo_library</span>
+<span class="font-body-sm text-body-sm text-on-surface">48 Sayfa (14 Tem 2021 — 18 Eyl 2024)</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Eksiksiz Arşiv</span>
+</div>
+<button class="w-full py-2.5 px-space-md rounded-lg bg-surface-container-highest text-on-surface hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span class="font-label-lg text-label-lg">Baskı Öncesi Sayfaları İncele (48 Sayfa)</span>
+</button>
+</div>
+</div>
+<div class="mt-space-lg px-margin flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Özel İthaf &amp; İlk Sayfa Notu</h3>
+<span class="material-symbols-outlined text-secondary text-[18px]">draw</span>
+</div>
+<div class="relative p-space-md rounded-xl bg-surface-container-high shadow-xs flex flex-col gap-2">
+<div class="absolute -top-2 right-6 w-12 h-3.5 bg-secondary-fixed/60 rounded-xs rotate-[2deg] pointer-events-none"></div>
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="dedication-input">
+        İlk sayfaya altın yaldızlı kaligrafi ithafı ekleyin:
+      </label>
+<textarea class="w-full p-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-headline-sm text-[15px] italic leading-relaxed shadow-inner resize-none focus:outline-none" id="dedication-input" placeholder="İthafınızı yazın..." rows="3">Birlikte yürüdüğümüz her adım, bu sayfalarda ölümsüzleşti. İyi ki sen... — Can'dan Ayşe'ye</textarea>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[11px] pt-1">
+<span>El yazısı kaligrafi fontunda basılacaktır.</span>
+<span>64 / 140 karakter</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg px-margin">
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-xs flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">redeem</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Mühürlü Hediye Kutusu</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Keten dokulu kutu &amp; el yapımı balmumu mühür</span>
+</div>
+</div>
+<button aria-pressed="true" class="w-12 h-7 rounded-full bg-primary transition-colors flex items-center px-1" id="gift-toggle" onclick="toggleGiftBox()" type="button">
+<div class="w-5 h-5 rounded-full bg-on-primary shadow-sm transform translate-x-5 transition-transform" id="gift-knob"></div>
+</button>
+</div>
+</div>
+<div class="mt-space-lg px-margin">
+<div class="p-space-md rounded-xl bg-surface-container shadow-xs flex flex-col gap-space-md">
+<div class="flex items-baseline justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Toplam Üretim Bedeli</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">1.250 ₺</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span> Ücretsiz Özel Kurye
+        </span>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">approval_delegation</span>
+<span>Cildi Baskıya Gönder (Mühürle &amp; Sipariş Et)</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<p class="font-label-sm text-[11px] text-center">
+            Sadece iki kişinin onayladığı özel hafıza sandığı çıktısıdır.
+          </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function setRibbonColor(color, btn) {
+    var ribbon = document.getElementById('mockup-ribbon');
+    if (ribbon) {
+      ribbon.style.backgroundColor = color;
+    }
+    document.querySelectorAll('.ribbon-btn').forEach(function(b) {
+      b.classList.remove('ring-2', 'ring-primary', 'ring-offset-2', 'scale-110');
+      b.innerHTML = '';
+    });
+    btn.classList.add('ring-2', 'ring-primary', 'ring-offset-2', 'scale-110');
+    btn.innerHTML = '<span class="material-symbols-outlined text-on-primary text-[14px]">check</span>';
+  }
+
+  function selectCover(card, title, monogram, subtitle, mockupColor) {
+    document.querySelectorAll('.cover-card').forEach(function(c) {
+      c.classList.remove('bg-surface-container-high');
+      c.classList.add('bg-surface-container-low');
+      var icon = c.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.innerText = 'radio_button_unchecked';
+        icon.classList.remove('text-primary');
+        icon.classList.add('text-outline');
+        icon.style.fontVariationSettings = "'FILL' 0";
+      }
+    });
+
+    card.classList.remove('bg-surface-container-low');
+    card.classList.add('bg-surface-container-high');
+    var currentIcon = card.querySelector('.material-symbols-outlined');
+    if (currentIcon) {
+      currentIcon.innerText = 'check_circle';
+      currentIcon.classList.remove('text-outline');
+      currentIcon.classList.add('text-primary');
+      currentIcon.style.fontVariationSettings = "'FILL' 1";
+    }
+
+    var mockup = document.getElementById('book-mockup');
+    var monoEl = document.getElementById('mockup-monogram');
+    var subEl = document.getElementById('mockup-subtitle');
+
+    if (mockup) mockup.style.backgroundColor = mockupColor;
+    if (monoEl) monoEl.innerText = monogram;
+    if (subEl) subEl.innerText = subtitle;
+  }
+
+  var isGiftBoxActive = true;
+  function toggleGiftBox() {
+    isGiftBoxActive = !isGiftBoxActive;
+    var toggle = document.getElementById('gift-toggle');
+    var knob = document.getElementById('gift-knob');
+    if (toggle && knob) {
+      if (isGiftBoxActive) {
+        toggle.classList.remove('bg-surface-container-highest');
+        toggle.classList.add('bg-primary');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+        toggle.setAttribute('aria-pressed', 'true');
+      } else {
+        toggle.classList.remove('bg-primary');
+        toggle.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+        toggle.setAttribute('aria-pressed', 'false');
+      }
+    }
+  }
+</script></main></body></html>

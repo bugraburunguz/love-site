@@ -1,0 +1,12 @@
+{
+  "primary": "#B76E79",
+  "accent": "#C5A572",
+  "light": {
+    "background": "#F5EFE6",
+    "ink": "#63473D"
+  },
+  "dark": {
+    "background": "#1C1822",
+    "ink": "#F2E7E4"
+  }
+}
