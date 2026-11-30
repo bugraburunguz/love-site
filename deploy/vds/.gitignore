@@ -3,3 +3,5 @@ love.env
 fc.env
 tf.env
 garage.toml
+# site files other projects drop in (Caddyfile: import sites/*.caddy)
+caddy/sites/*.caddy

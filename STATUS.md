@@ -2,7 +2,7 @@
 
 Güncelleme kuralı: işi yapan oturum, bitirince kendi satırını günceller. Tarih YYYY-MM-DD.
 
-Görev sayacı: 23
+Görev sayacı: 24
 
 | İş | Durum | Son PR / dal | Sıradaki adım | Güncelleme |
 |---|---|---|---|---|
@@ -30,3 +30,4 @@ Görev sayacı: 23
 | LS-21 Deploy Caddyfile değişikliğini uygular: Caddy `caddy/` klasörünü görür (tek dosya mount'u `git pull` sonrası yeni dosyayı göstermiyordu), `love` deploy'u sonunda `caddy reload` (Caddy reddederse eski yapılandırma kalır, iş kırmızı), kilit beklerken logda yazar, workflow ssh `ConnectTimeout=30` | PR açık; deploy betiği testleri yeşil, dosya/klasör mount farkı gerçek Caddy ile denendi | dal `ls-21-caddy-reload` | merge → ilk deploy'da Caddy yeni mount için bir kez yeniden oluşturulur (birkaç saniye) | 2026-11-11 |
 | LS-22 Videonun canlanan 3 saniyesini kullanıcı seçer: yüklemeden önce kırpma ekranı (video seçilen pencerede döner, şerit + kaydırıcı); yüklendikten sonra lightbox'ta "Canlanan anı değiştir" (orijinalden yeniden kesilir). Göç V17 `media.clip_start_ms`; `PUT /api/media/{id}/clip` (kullanıcı başına reprocess tavanı); işleyici `-ss` ile keser, pencere videonun içinde tutulur | PR açık; vitest 210, backend ilgili 65 test yeşil | dal `ls-22-video-clip` | Buğra telefonda dener; pencere uzunluğu (3 sn) seçilebilir olsun mu? | 2026-11-11 |
 | LS-23 Performans: `GET /api/albums` sayı/tarih/kapak döner (raf albüm başına `listMedia` atmaz), `GET /api/albums/{id}`, frontend GET önbelleği (albümler, alan, "bugün"; dedupe + arkada tazeleme, çıkışta temizlenir), sekmeye dönüşte tek ve 30 sn'de bir yenileme, mutasyonlar yerel listeye işlenir; backend toplu yüklemede kota bir kez, admin/çöp/sayfa N+1'leri, V18 `lower(email)` + kota indeksleri, Spring sıkıştırması kapalı | merge edildi (prod'da e-posta çakışma sorgusu boş döndü); backend 266/267 (PublicUrlTest yerelde ffmpeg yok), vitest 234 | #27 | eski `media_space_idx` ayrı işte silinebilir | 2026-11-22 |
+| LS-24 Ortak VDS'e ayrı compose projeleri: Caddyfile `import sites/*.caddy` (site dosyaları git'e girmez, reload yeter, compose/.env değişmez), `caddy/sites/` klasörü, README "Başka proje eklemek" (ağ, veritabanı, HTTPS) | PR açık; yeni Caddyfile canlı Caddy'de site dosyasıyla ve dosyasız `caddy validate` ile doğrulandı, uygulanmadı | dal `ls-24-caddy-sites` | merge → otomatik deploy Caddy'yi reload eder; ardından EdTech staging site dosyası eklenir | 2026-12-01 |

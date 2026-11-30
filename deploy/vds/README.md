@@ -352,3 +352,17 @@ cd /srv/src/love-site/deploy/vds && docker compose stop tf-backend && docker com
 
 ### Eski üye aktarımı
 Talimat ClubSaaSystemBackend reposunda, `deploy/README.md` dosyasında. CSV `/srv/backups/tf/import/` klasörüne konur.
+
+## Başka proje eklemek (LS-24)
+
+Yeni bir proje bu yığına servis olarak eklenmeden, kendi deposundaki compose ile ayrı bir compose projesi olarak da çalışabilir (ilk örnek: EdTech staging). Bu yığından yalnız üç şey kullanır:
+
+- **Ağ:** compose dosyasında `vds_default` ağına dış ağ (`external: true`) olarak katılır. Böylece `postgres` ve `caddy` adlarıyla bu yığına ulaşır.
+- **Veritabanı:** ortak PostgreSQL'de kendi veritabanı ve rolleri olur. Bunlar Tunc Fitness'taki gibi `docker compose exec -T postgres psql -U postgres` ile bir kez kurulur. Şifre sunucuda üretilir, ekrana basılmaz, projenin kendi `chmod 600` env dosyasına yazılır. Kurulumda `REVOKE CONNECT ... FROM PUBLIC` yeni veritabanına da uygulanır.
+- **HTTPS:** `caddy/sites/<proje>-<ortam>.caddy` dosyası bırakılır (git'e girmez), sonra Caddy yeniden yüklenir:
+  ```bash
+  cd /srv/src/love-site/deploy/vds && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+  ```
+  Reload'da bağlantılar kopmaz. Caddy dosyayı reddederse eski yapılandırmayla çalışmaya devam eder. Alan adının DNS A kaydı önce sunucuya bakmalıdır, yoksa sertifika alınamaz.
+
+Bu yığının `compose.yml` dosyası ve `.env`'i değişmez. Projenin bellek payı yukarıdaki tavan tablosunun toplamına eklenir; sunucu sürekli swap kullanmaya başlarsa 8 GB'a geçilir.
