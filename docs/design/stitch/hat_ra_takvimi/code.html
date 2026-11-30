@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#fffbff", "on-surface-variant": "#524345", "surface-container-highest": "#f3dfd2", "error": "#ba1a1a", "on-error-container": "#93000a", "background": "#fff8f5", "tertiary-fixed-dim": "#b9ccad", "on-primary": "#ffffff", "error-container": "#ffdad6", "surface": "#fff8f5", "primary-fixed": "#ffd9dd", "tertiary-fixed": "#d5e8c8", "on-secondary": "#ffffff", "secondary": "#705b42", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#70343e", "on-secondary-fixed": "#271906", "on-secondary-fixed-variant": "#57432c", "on-tertiary-fixed-variant": "#3b4b34", "surface-dim": "#ebd6ca", "primary": "#8a4853", "inverse-surface": "#3a2e25", "tertiary-container": "#687a5f", "on-background": "#241912", "primary-fixed-dim": "#ffb2bc", "tertiary": "#506148", "surface-tint": "#8c4b55", "surface-container": "#ffeadd", "secondary-fixed-dim": "#dec2a4", "on-secondary-container": "#766148", "inverse-on-surface": "#ffede3", "on-error": "#ffffff", "secondary-fixed": "#fbdebe", "on-surface": "#241912", "on-tertiary-fixed": "#111f0b", "surface-container-high": "#f9e4d7", "surface-container-low": "#fff1e9", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#3a0915", "outline": "#857374", "surface-bright": "#fff8f5", "surface-variant": "#f3dfd2", "secondary-container": "#fbdebe", "inverse-primary": "#ffb2bc", "on-tertiary-container": "#f8ffef", "outline-variant": "#d7c1c3", "primary-container": "#a6606b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "1.5rem", "margin": "1.25rem", "margin-mobile": "1rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-mobile": "0.75rem", "space-md": "1rem", "gutter": "1rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Libre Caslon Text"], "body-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Libre Caslon Text"], "headline-sm": ["Libre Caslon Text"], "display": ["Libre Caslon Text"], "label-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }], "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "400" }], "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(73,60,51,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Hatıra Defterim Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCYU9srsgoLIvYUPR824XhglMqhBfP96RoCT6EmCIc3LuwSLYuVm322GFjNclwpKGK3LHDJKLezoD_p_MZVMgX_fxA4lNA5kAUAbPf_egIw5yNNOuq0Ba58lbGyJtAj_Qjc9r605M7Bsg0Ek8_kPsvw_JjvZH529icHGpoXVjeEZpQ4Y1nZxt1mK7fx7D-CyD1PEQd6uxMVFXR7DKfhCQKbhx3EfuYL4_N2zq8HvcogAA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">Hatıra Defterim</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase opacity-80 mt-0.5">Hatıra Takvimi</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Arama veya Favoriler" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">favorite</span></button><button aria-label="Profil" class="w-11 h-11 flex items-center justify-center rounded-full p-1 hover:bg-surface-container transition-colors"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_6px_rgba(73,60,51,0.12)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDguuIdCB0B3lXBI_qPZ8ekiimMm5rUnS7LCpeImR4nWTI8e6n6xWMyfgMqRIAQ6eHGokX3eOq7aPmStmmJp1H2R_bxcHSJmY55ZbFzkct0fgxbSVrLeO4UfjIykm2JetOMx_MVSRs6zCUV0gLNCyQZbVFYRzgmaq5wNi6p5-QZmNmgxJvdiREfdprqB0B5JTkdBjbzwqNIh1Ojj9wBOUs4yFRdQ_fz0D1zVzfFl80H"/></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface px-margin-mobile"><div class="flex flex-col w-full pb-8 select-none">
+<!-- Atelier Mood Quote & Atmosphere Header -->
+<div class="flex flex-col items-center text-center px-margin pt-space-xs pb-space-sm">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/60 shadow-sm mb-2">
+<span class="material-symbols-outlined text-primary text-[15px]">history_edu</span>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">Zaman Yolculuğu</span>
+</div>
+<p class="font-headline-sm text-headline-sm italic text-on-surface-variant max-w-[320px] leading-snug">
+      “Her günün arkasında saklı bir koku, bir fısıltı...”
+    </p>
+</div>
+<!-- Calendar Controller Deck -->
+<div class="px-margin mb-space-sm">
+<div class="bg-surface-container-low rounded-xl p-space-sm shadow-[0_3px_12px_rgba(73,60,51,0.05)] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<button aria-label="Önceki Ay" class="w-11 h-11 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[22px]">chevron_left</span>
+</button>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-headline-md text-on-surface font-normal tracking-tight">Temmuz</span>
+<span class="font-title-md text-title-md text-primary font-semibold">2024</span>
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer">arrow_drop_down</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-80">14 Kayıtlı Hatıra</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-3.5 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg flex items-center gap-1 shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span>Bugün</span>
+</button>
+<button aria-label="Sonraki Ay" class="w-11 h-11 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[22px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Legend Strip -->
+<div class="px-margin mb-space-sm overflow-x-auto">
+<div class="flex items-center gap-2 min-w-max py-0.5">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm shadow-[0_1px_3px_rgba(73,60,51,0.04)]">
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-container-lowest shadow-sm transform -rotate-6"></span>
+<span>Fotoğraflı Anı</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm shadow-[0_1px_3px_rgba(73,60,51,0.04)]">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Ortak Defter</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm shadow-[0_1px_3px_rgba(73,60,51,0.04)]">
+<span class="material-symbols-outlined text-[13px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>Özel Gün</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm shadow-[0_1px_3px_rgba(73,60,51,0.04)]">
+<span class="material-symbols-outlined text-[13px] text-secondary">edit_note</span>
+<span>Yazılı Not</span>
+</div>
+</div>
+</div>
+<!-- Month Calendar Desk Sheet -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest rounded-2xl p-space-sm shadow-[0_8px_24px_-6px_rgba(73,60,51,0.08),0_2px_6px_rgba(73,60,51,0.04)]">
+<!-- Days of Week Header -->
+<div class="grid grid-cols-7 gap-1 text-center mb-1">
+<span class="font-label-sm text-label-sm text-outline uppercase py-1">Pzt</span>
+<span class="font-label-sm text-label-sm text-outline uppercase py-1">Sal</span>
+<span class="font-label-sm text-label-sm text-outline uppercase py-1">Çar</span>
+<span class="font-label-sm text-label-sm text-outline uppercase py-1">Per</span>
+<span class="font-label-sm text-label-sm text-outline uppercase py-1">Cum</span>
+<span class="font-label-sm text-label-sm text-primary uppercase py-1 font-semibold">Cmt</span>
+<span class="font-label-sm text-label-sm text-primary uppercase py-1 font-semibold">Paz</span>
+</div>
+<!-- Calendar Matrix -->
+<div class="grid grid-cols-7 gap-1">
+<!-- Row 1: June Pad (24 to 30) -->
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">24</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">25</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">26</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">27</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">28</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">29</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">30</span>
+</div>
+<!-- Row 2: July 1 to 7 -->
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">1</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">2</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">3</span>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim self-center mb-1"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">4</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">5</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">6</span>
+<span class="material-symbols-outlined text-[13px] text-tertiary">spa</span>
+</div>
+<!-- 7 Temmuz: Polaroid Photo Memory Day -->
+<div class="aspect-square flex flex-col items-center justify-between p-0.5 rounded-lg bg-surface-container-low shadow-sm relative group cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">7</span>
+<div class="w-5 h-5 bg-surface-container-lowest p-0.5 rounded shadow-sm transform -rotate-6 flex items-center justify-center mb-0.5">
+<span class="material-symbols-outlined text-[11px] text-primary">photo_camera</span>
+</div>
+</div>
+<!-- Row 3: July 8 to 14 -->
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">8</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">9</span>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim self-center mb-1"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">10</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">11</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">12</span>
+<span class="material-symbols-outlined text-[13px] text-secondary">mode_edit</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">13</span>
+<div class="w-full h-4"></div>
+</div>
+<!-- 14 Temmuz: SELECTED ACTIVE DAY (Shared memory + photo + active ring) -->
+<div class="aspect-square flex flex-col items-center justify-between p-0.5 rounded-xl bg-secondary-container text-on-secondary-container shadow-[0_3px_10px_rgba(112,91,66,0.18)] transform scale-105 relative z-10 cursor-pointer">
+<div class="w-full flex items-center justify-between px-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm font-bold text-on-secondary-container">14</span>
+</div>
+<div class="flex items-center gap-0.5 mb-1">
+<div class="w-4 h-4 bg-surface-container-lowest rounded-sm shadow-sm transform rotate-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-primary" style="font-variation-settings: 'FILL' 1;">image</span>
+</div>
+<span class="font-label-sm text-[9px] font-bold text-primary bg-primary-fixed px-1 rounded-full">+2</span>
+</div>
+</div>
+<!-- Row 4: July 15 to 21 -->
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">15</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">16</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">17</span>
+<span class="material-symbols-outlined text-[13px] text-secondary">bookmark_heart</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">18</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">19</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">20</span>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim self-center mb-1"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">21</span>
+<div class="w-full h-4"></div>
+</div>
+<!-- Row 5: July 22 to 28 -->
+<!-- 22 Temmuz: Polaroid Memory -->
+<div class="aspect-square flex flex-col items-center justify-between p-0.5 rounded-lg bg-surface-container-low shadow-sm relative group cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">22</span>
+<div class="w-5 h-5 bg-surface-container-lowest p-0.5 rounded shadow-sm transform rotate-6 flex items-center justify-center mb-0.5">
+<span class="material-symbols-outlined text-[11px] text-primary">local_florist</span>
+</div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">23</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">24</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">25</span>
+<span class="material-symbols-outlined text-[13px] text-tertiary">mic</span>
+</div>
+<!-- 26 Temmuz: Milestone / Anniversary Day (Tanışma Yıldönümü) -->
+<div class="aspect-square flex flex-col items-center justify-between p-0.5 rounded-xl bg-primary-fixed shadow-sm relative cursor-pointer hover:opacity-90 transition-opacity">
+<div class="w-full flex items-center justify-between px-1">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed font-bold">26</span>
+</div>
+<span class="material-symbols-outlined text-[13px] text-primary mb-0.5" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">27</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">28</span>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim self-center mb-1"></div>
+</div>
+<!-- Row 6: July 29 to 31 + Next Month Pad -->
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">29</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">30</span>
+<span class="material-symbols-outlined text-[13px] text-secondary">history_edu</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-between p-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface">31</span>
+<div class="w-full h-4"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">1</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">2</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">3</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-start p-1 rounded-lg opacity-35 text-outline">
+<span class="font-label-sm text-label-sm">4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Selected Day Keepsake Card (Tucked Deckle Note Style) -->
+<div class="px-margin">
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-[0_12px_32px_-4px_rgba(73,60,51,0.12),0_2px_8px_rgba(73,60,51,0.06)] relative overflow-hidden">
+<!-- Decorative Washi Tape Accent at Top Center -->
+<div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-20 h-5 bg-secondary-fixed/50 backdrop-blur-sm rounded-sm shadow-xs transform -rotate-1 pointer-events-none"></div>
+<!-- Card Heading -->
+<div class="flex items-start justify-between mb-space-sm pt-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Günün Sayfası</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ortak Defter</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">
+            14 Temmuz 2024, Pazar
+          </h2>
+<span class="font-label-lg text-label-lg text-secondary font-medium italic">“Bozcaada Rüzgârı ve Günbatımı”</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</div>
+</div>
+<!-- Memory Artifact 1: Tactile Polaroid Frame -->
+<div class="bg-surface-container-lowest p-2.5 rounded-xl shadow-[0_4px_14px_-2px_rgba(73,60,51,0.08)] mb-space-sm transform -rotate-0.5 transition-transform hover:rotate-0">
+<div class="relative w-full h-40 rounded-lg overflow-hidden mb-2 bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="A warm cinematic Polaroid photo of historic stone windmills on the windy cliffs of Bozcaada at golden hour. Soft amber sunlight illuminates wild dry grass and the Aegean sea in the background. Two warm silhouettes look toward the horizon. Nostalgic film grain, dusty rose and terracotta muted colors, gentle vintage light leak." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW0kFFpF3zXH6juXITy0848UWTjAFBSmvQd7KuE2nA8EWEjN2v2cyHcmuSdn1W4xc1MGvvc6JQzvRR0G9TvAcIHXnBghVod5dZemyOofPXBmFtFkIMdQV3LymsIesrD3XRS6Av1otaMRAEzJfRhy-Opk8153R6EAiCDlIGWLyJ-l4I49p1oS4lSx45tjQogKZwGbDW8ow_xHqxzWdLvQg0GD8KEoHoFgOevVgRcwST"/>
+<div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-surface/85 backdrop-blur-md shadow-xs">
+<span class="font-label-sm text-[10px] text-on-surface uppercase tracking-wider font-semibold">19:42 • Polente Feneri</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<p class="font-body-md text-body-md text-on-surface font-medium">Güneş batarken değirmenler...</p>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-primary">favorite</span>
+<span class="font-label-sm text-label-sm">Can &amp; Selin</span>
+</div>
+</div>
+</div>
+<!-- Memory Artifact 2: Handwritten Note Well -->
+<div class="bg-surface-container rounded-xl p-space-sm shadow-xs mb-space-md">
+<div class="flex items-center gap-2 mb-1.5 text-secondary">
+<span class="material-symbols-outlined text-[17px]">edit_note</span>
+<span class="font-label-sm text-label-sm tracking-wide uppercase font-semibold">Selin'in El Yazısı Notu</span>
+</div>
+<p class="font-headline-sm text-headline-sm italic text-on-surface leading-relaxed">
+          “Kekik kokusu ve akşamüstü serinliği... Deniz fenerine doğru yürürken zaman durmuş gibiydi. Bir ömür hatırlansın.”
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2">
+<button class="w-full min-h-[44px] py-3 px-4 rounded-xl bg-primary text-on-primary font-title-md text-title-md font-semibold shadow-[0_3px_12px_rgba(138,72,83,0.3)] hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span>Günün Hatırasına Git</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full min-h-[44px] py-2 px-4 rounded-xl bg-surface/70 hover:bg-surface-container text-secondary font-title-md text-title-md font-medium transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[19px]">add_circle</span>
+<span>+ Yeni Anı İliştir</span>
+</button>
+</div>
+</div>
+</div>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(73,60,51,0.06)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="hatiralarin-evi-ana-sayfa" href="#"><span class="material-symbols-outlined text-[24px]">cottage</span><span class="font-label-sm text-label-sm mt-0.5">Ana Sayfa</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="defterlerim-kitaplik" href="#"><span class="material-symbols-outlined text-[24px]">auto_stories</span><span class="font-label-sm text-label-sm mt-0.5">Defterler</span></a><div class="relative flex items-center justify-center -top-4"><a aria-label="Yeni Hatıra Ekle" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_4px_14px_rgba(138,72,83,0.35)] hover:bg-primary-container active:scale-95 transition-all" data-path="yeni-defter-olustur" href="#"><span class="material-symbols-outlined text-[28px]">add</span></a></div><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="hatira-takvimi" href="#"><span class="material-symbols-outlined text-[24px]">calendar_today</span><span class="font-label-sm text-label-sm mt-0.5">Takvim</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="profil" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm mt-0.5">Profil</span></a></div></nav></body></html>

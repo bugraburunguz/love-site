@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#fffbff", "on-surface-variant": "#524345", "surface-container-highest": "#f3dfd2", "error": "#ba1a1a", "on-error-container": "#93000a", "background": "#fff8f5", "tertiary-fixed-dim": "#b9ccad", "on-primary": "#ffffff", "error-container": "#ffdad6", "surface": "#fff8f5", "primary-fixed": "#ffd9dd", "tertiary-fixed": "#d5e8c8", "on-secondary": "#ffffff", "secondary": "#705b42", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#70343e", "on-secondary-fixed": "#271906", "on-secondary-fixed-variant": "#57432c", "on-tertiary-fixed-variant": "#3b4b34", "surface-dim": "#ebd6ca", "primary": "#8a4853", "inverse-surface": "#3a2e25", "tertiary-container": "#687a5f", "on-background": "#241912", "primary-fixed-dim": "#ffb2bc", "tertiary": "#506148", "surface-tint": "#8c4b55", "surface-container": "#ffeadd", "secondary-fixed-dim": "#dec2a4", "on-secondary-container": "#766148", "inverse-on-surface": "#ffede3", "on-error": "#ffffff", "secondary-fixed": "#fbdebe", "on-surface": "#241912", "on-tertiary-fixed": "#111f0b", "surface-container-high": "#f9e4d7", "surface-container-low": "#fff1e9", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#3a0915", "outline": "#857374", "surface-bright": "#fff8f5", "surface-variant": "#f3dfd2", "secondary-container": "#fbdebe", "inverse-primary": "#ffb2bc", "on-tertiary-container": "#f8ffef", "outline-variant": "#d7c1c3", "primary-container": "#a6606b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "1.5rem", "margin": "1.25rem", "margin-mobile": "1rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-mobile": "0.75rem", "space-md": "1rem", "gutter": "1rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Libre Caslon Text"], "body-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Libre Caslon Text"], "headline-sm": ["Libre Caslon Text"], "display": ["Libre Caslon Text"], "label-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }], "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "400" }], "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(73,60,51,0.05)]"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center min-w-0 flex-1"><button aria-label="Geri Dön veya İptal" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full hover:bg-surface-container active:scale-95 transition-all text-on-surface flex-shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-1">Defter Düzenleme — Sayfa Editörü</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Kaydet veya Kapat" class="min-h-[38px] px-space-md flex items-center justify-center rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-[0_2px_8px_rgba(138,72,83,0.25)] hover:bg-primary-container active:scale-95 transition-all" onclick="history.back()">Bitti</button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface px-margin-mobile"><div class="flex flex-col w-full pb-8 select-none">
+<!-- 1. ÜST ARAÇ ÇUBUĞU (Kompakt Atelier Başlığı) -->
+<section class="flex flex-col gap-space-xs py-space-xs mb-space-sm">
+<div class="flex items-center justify-between gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-xl shadow-sm">
+<!-- Sayfa Bilgisi & İsimlendirme -->
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+          Sayfa 15 / 42
+        </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Bozcaada Rüzgârı</h2>
+</div>
+<!-- Geri Al / Yinele & Aksiyonlar -->
+<div class="flex items-center gap-space-xs shrink-0">
+<button aria-label="Geri Al" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface hover:bg-surface-container active:scale-90 text-on-surface transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+<button aria-label="Yinele" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface hover:bg-surface-container active:scale-90 text-on-surface-variant/60 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">redo</span>
+</button>
+<button aria-label="Önizle" class="h-10 px-space-sm flex items-center gap-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-transform active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span class="hidden sm:inline">Önizle</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 2. MERKEZ ÇALIŞMA ALANI (Kâğıt Folio / Keten Tuval) -->
+<section class="relative w-full rounded-2xl bg-surface-container-lowest p-space-md overflow-hidden shadow-md min-h-[460px] flex flex-col justify-between">
+<!-- Dikiş ve Ciltleme Efekti (Sol Kenar) -->
+<div class="absolute left-3 top-0 bottom-0 w-[2px] bg-secondary-fixed-dim/40 flex flex-col justify-around py-4 pointer-events-none">
+<div class="w-2 h-2 -left-[3px] relative rounded-full bg-primary/40"></div>
+<div class="w-2 h-2 -left-[3px] relative rounded-full bg-primary/40"></div>
+<div class="w-2 h-2 -left-[3px] relative rounded-full bg-primary/40"></div>
+<div class="w-2 h-2 -left-[3px] relative rounded-full bg-primary/40"></div>
+</div>
+<!-- Hizalama Kılavuzu (Smart Snap-Guide) -->
+<div class="absolute left-1/2 top-4 bottom-4 w-[1px] bg-primary/25 pointer-events-none flex flex-col justify-between items-center z-10">
+<span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[9px] shadow-sm">ORTA</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+<!-- Hatıra Ögeleri Tuvali -->
+<div class="relative w-full h-[370px]">
+<!-- d) El Yazısı Not Kâğıdı (Sol Üst) -->
+<div class="absolute left-5 top-4 w-40 p-space-sm rounded-lg bg-surface-container-high shadow-sm -rotate-2 z-0 cursor-pointer hover:shadow-md transition-shadow">
+<div class="w-8 h-2.5 mx-auto -mt-3.5 mb-1.5 bg-secondary-container/70 rounded-xs shadow-xs"></div>
+<div class="flex items-center gap-1 mb-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary">Hatıra Notu</span>
+</div>
+<p class="font-headline-sm text-body-sm leading-relaxed text-on-surface italic">
+          "Burada zaman sanki durdu. Rüzgâr lavanta kokuyor."
+        </p>
+<span class="block mt-2 text-right font-label-sm text-[10px] text-outline">14 Temmuz 2024</span>
+</div>
+<!-- b) Kâğıt Kesiği Bilet Hatırası (Sağ Üst / Orta) -->
+<div class="absolute right-2 top-8 w-44 rounded-lg bg-surface-variant p-space-sm shadow-sm rotate-3 z-0 cursor-pointer hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between pb-1 text-secondary">
+<span class="font-label-sm text-[10px] uppercase font-bold tracking-widest">GESTAŞ BİLETİ</span>
+<span class="material-symbols-outlined text-[16px]">directions_boat</span>
+</div>
+<div class="my-1.5 h-[1px] bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-[13px] text-on-surface font-semibold">Geyikli ➔ Bozcaada</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Arabalı Vapur • Hat #4</span>
+</div>
+<div class="mt-2 pt-1 flex justify-between items-center text-outline font-label-sm text-[9px]">
+<span>SEFER: 18:30</span>
+<span class="tracking-tighter font-mono">★★ 9402-TR</span>
+</div>
+</div>
+<!-- a) SEÇİLİ POLAROID FOTOĞRAF (Odak Elemanı) -->
+<div class="absolute left-8 top-28 w-60 bg-surface-container-lowest p-2.5 pb-5 rounded-lg shadow-xl -rotate-3 z-20 cursor-grab active:cursor-grabbing transition-transform" id="selected-polaroid" style="box-shadow: 0 12px 24px -6px rgba(73, 60, 51, 0.22), 0 0 0 1.5px #C5A572;">
+<!-- Washi Bant Tutamaç -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 bg-secondary-fixed/80 rounded-xs shadow-xs -rotate-1 backdrop-blur-xs flex items-center justify-center">
+<div class="w-full h-[1px] bg-secondary/20"></div>
+</div>
+<!-- Akıllı Seçim / Boyutlandırma Köşe Tutamaçları -->
+<div class="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="w-1.5 h-1.5 bg-surface rounded-full"></span>
+</div>
+<div class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="w-1.5 h-1.5 bg-surface rounded-full"></span>
+</div>
+<div class="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="w-1.5 h-1.5 bg-surface rounded-full"></span>
+</div>
+<!-- Döndürme Tutamacı -->
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[16px]">rotate_right</span>
+</div>
+<!-- Polaroid Görseli -->
+<div class="relative w-full h-44 rounded-sm overflow-hidden bg-surface-dim shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Warm golden hour sunset over Bozcaada coast with historic windmills silhouettes against dusty rose and amber sky, analog film aesthetic with fine grain and gentle lens flare" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKQOApLhgqsDVyj3z3JpLD7sX0-RqL46IYVaLObpiHMHeFm0XFjsg52mSjTDSB5ol31wKcyjQ-V890BmRnEX08006tk_11IRMiaGbFfXy-rYuHU-FeFS2roJG3Ii7hNPX3wR2YgD3vpKpGni6-Ec43QIZAlwhX2b80SRuhtMudcZCEdacjFLQX7wtVG71M3kiME4uAzdzGpxzBJ_TemaAT-BC0q926GciFd2N7sJm7"/>
+<div class="absolute bottom-1 right-1.5 px-1.5 py-0.5 rounded-full bg-inverse-surface/60 backdrop-blur-xs text-inverse-on-surface font-label-sm text-[9px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">photo_camera</span>
+<span>35mm</span>
+</div>
+</div>
+<!-- Polaroid El Yazısı Not Bölümü -->
+<div class="pt-2.5 px-1 flex flex-col">
+<p class="font-headline-sm text-body-md text-on-surface tracking-tight leading-snug">
+            Güneş batarken değirmenler...
+          </p>
+<span class="font-label-sm text-[10px] text-outline mt-0.5">Polente Feneri • 20:14</span>
+</div>
+</div>
+<!-- c) 3D Claymorphism Lavanta ve Zeytin Dalı Sticker'ı (Sağ Alt) -->
+<div class="absolute right-6 bottom-4 w-20 h-20 rounded-full bg-gradient-to-br from-tertiary-fixed via-tertiary-fixed-dim to-secondary-fixed p-1 shadow-lg rotate-12 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 transition-transform" style="box-shadow: inset 2px 2px 4px rgba(255,255,255,0.8), inset -2px -2px 5px rgba(73,60,51,0.2), 0 8px 16px rgba(80,97,72,0.25);">
+<span class="material-symbols-outlined text-tertiary text-[28px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+<span class="font-label-sm text-[8px] font-bold text-on-tertiary-fixed uppercase tracking-wider mt-0.5">Bozcaada Flora</span>
+</div>
+</div>
+<!-- 3. SEÇİLİ ÖĞE EYLEMLERİ (Buzlu Cam / Frosted Glass Floating Dock) -->
+<div class="relative z-30 w-full mt-2">
+<div class="mx-auto max-w-[340px] px-space-sm py-1.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md shadow-lg flex items-center justify-between">
+<button aria-label="Katman Öne" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">flip_to_front</span>
+</button>
+<button aria-label="Katman Arkaya" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">flip_to_back</span>
+</button>
+<button aria-label="Döndür" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">crop_rotate</span>
+</button>
+<button aria-label="Çoğalt" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<button aria-label="Kilitle" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">lock_open</span>
+</button>
+<div class="w-[1px] h-5 bg-outline-variant mx-0.5"></div>
+<button aria-label="Sil" class="w-9 h-9 flex items-center justify-center rounded-full text-error hover:bg-error-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4. ALT KISIM: GENİŞLETİLEBİLİR DÜZENLEME TEPSİSİ (Atelier Tray & Tabs) -->
+<section class="flex flex-col gap-space-sm mt-space-md">
+<!-- Yatay Kategori Çipleri (Ergonomik 44px hedef) -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 no-scrollbar">
+<button class="h-11 px-space-md shrink-0 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">photo_library</span>
+<span>Fotoğraflar (3)</span>
+</button>
+<button class="h-11 px-space-md shrink-0 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">temp_preferences_custom</span>
+<span>Sticker'lar</span>
+</button>
+<button class="h-11 px-space-md shrink-0 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">label</span>
+<span>Washi Bantlar</span>
+</button>
+<button class="h-11 px-space-md shrink-0 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+<span>El Yazısı Not</span>
+</button>
+<button class="h-11 px-space-md shrink-0 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">texture</span>
+<span>Kâğıt Dokusu</span>
+</button>
+</div>
+<!-- Aktif Sekme İçeriği (Hızlı Eklenebilir Mini Kütüphane) -->
+<div class="p-space-sm rounded-2xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">Hızlı Ekle • Sürükle veya Dokun</span>
+<button class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span>Tümünü Gör</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-4 gap-space-xs pt-1">
+<!-- Fotoğraf 1 Ekle -->
+<button class="aspect-square rounded-xl bg-surface-container-lowest p-1 shadow-xs flex flex-col items-center justify-center gap-1 active:scale-90 transition-transform hover:shadow-md">
+<div class="w-full h-12 rounded-lg overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="Scenic cobblestone street in Bozcaada with pink bougainvillea draping whitewashed stone walls in soft evening light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQDBji7974k5WfF6H55d46g9dKnG4IA_P_up2L9HUAT_mjUijT3rNCY9Wuog_BofWg1lY3Oo7afuaWm9MB576Xbg-tSyp__JJydXOdpwFdcgqSRxQ0w2c15xmyaJQDckz_9bowp2p8uipmG3HGPTVjJ3A9KASRqLo1VQmCvS4QeuSIyeFvPB7sLrnTEeWOnON6i4mGLNVgPxAm8E022yi3kDiSX05aPdkXn0SRyd8J"/>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface truncate w-full text-center">Rum Sokak</span>
+</button>
+<!-- Fotoğraf 2 Ekle -->
+<button class="aspect-square rounded-xl bg-surface-container-lowest p-1 shadow-xs flex flex-col items-center justify-center gap-1 active:scale-90 transition-transform hover:shadow-md">
+<div class="w-full h-12 rounded-lg overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="Rustic wooden table with Turkish Aegean mezze, white wine, warm linen napkin, and olive oil bottle under pergola sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqSGmMSgpY29PlkkwGvgSm6dO06L2ys2ElEX4R_gMumzoydg0lVJrqmJMS7sTR8o4LJMKsWdkBBjZxQE_XYW0Yh5mAkoChqUp2YlFCedeZgog6si9Q6dV7SO0xfBmP2cfQt8tlEPdx-4YM1PKwLCP-1osPX6kK_-2q5a1QZX7Q_agXR-wBpzd5sYEUuYH9CrofEEkfmQ4ok8bZkHwqMwcBRGI0rbDkPXpq7_KHa2XC"/>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface truncate w-full text-center">Akşam Sofrası</span>
+</button>
+<!-- Sticker Hızlı Ekle -->
+<button class="aspect-square rounded-xl bg-surface-container-lowest p-1 shadow-xs flex flex-col items-center justify-center gap-1 active:scale-90 transition-transform hover:shadow-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/60 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">local_cafe</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface truncate w-full text-center">Fincan Pul</span>
+</button>
+<!-- Metin Kartı Ekle -->
+<button class="aspect-square rounded-xl bg-primary-fixed p-1 shadow-xs flex flex-col items-center justify-center gap-1 active:scale-90 transition-transform text-on-primary-fixed">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+<span class="font-label-sm text-[10px] font-semibold text-center">Metin Yaz</span>
+</button>
+</div>
+</div>
+<!-- Sayfa Gezgini Minyatür Şeridi -->
+<div class="flex items-center justify-between gap-space-xs p-space-xs bg-surface-container-highest/60 rounded-xl">
+<div class="flex items-center gap-space-xs overflow-x-auto">
+<!-- Önceki Sayfa -->
+<button class="w-16 h-20 rounded-lg bg-surface-container-lowest p-1.5 flex flex-col justify-between shadow-xs hover:shadow-sm opacity-70 active:scale-95 transition-transform text-left">
+<span class="font-label-sm text-[9px] text-outline">Sayfa 14</span>
+<div class="w-full h-7 rounded-xs bg-surface-dim"></div>
+<span class="font-label-sm text-[8px] text-on-surface-variant truncate">Ayazma Plajı</span>
+</button>
+<!-- Aktif Sayfa (Vurgulu) -->
+<button class="w-18 h-22 rounded-lg bg-surface-container-lowest p-1.5 flex flex-col justify-between shadow-md active:scale-95 transition-transform text-left ring-2 ring-primary">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[10px] font-bold text-primary">S. 15</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="w-full h-8 rounded-xs bg-primary-fixed/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[14px]">photo</span>
+</div>
+<span class="font-label-sm text-[9px] font-semibold text-on-surface truncate">Bozcaada</span>
+</button>
+<!-- Sonraki Boş Sayfa -->
+<button class="w-16 h-20 rounded-lg bg-surface-container p-1.5 flex flex-col justify-between shadow-xs opacity-70 active:scale-95 transition-transform text-left">
+<span class="font-label-sm text-[9px] text-outline">Sayfa 16</span>
+<div class="w-full h-7 rounded-xs bg-surface-container-high border border-dashed border-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[12px]">edit</span>
+</div>
+<span class="font-label-sm text-[8px] text-on-surface-variant truncate">Taslak</span>
+</button>
+</div>
+<!-- Yeni Sayfa Ekle Butonu (44px) -->
+<button aria-label="Yeni Sayfa Ekle" class="h-16 px-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-primary flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform shrink-0">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span class="font-label-sm text-[10px] font-semibold">Yeni Sayfa</span>
+</button>
+</div>
+</section>
+</div>
+<script>
+  // Küçük dokunma mikro-etkileşimi (Polaroid hafif sallanma efekti)
+  (function() {
+    const card = document.getElementById('selected-polaroid');
+    if (!card) return;
+    
+    let isToggled = false;
+    card.addEventListener('click', function() {
+      isToggled = !isToggled;
+      card.style.transform = isToggled ? 'rotate(-1deg) scale(1.02)' : 'rotate(-3deg) scale(1)';
+    });
+  })();
+</script></main></body></html>
