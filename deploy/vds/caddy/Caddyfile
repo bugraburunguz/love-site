@@ -72,3 +72,9 @@
 		header_up X-Real-IP {remote_host}
 	}
 }
+
+# Projects that run in their own compose project on this server (joined to this stack's default network) add their
+# sites here: one file per site in caddy/sites/ (untracked, so git pull never touches it), then a Caddy reload. Their
+# names stay out of compose.yml and .env, and adding one never restarts Caddy (LS-24, README "Başka proje eklemek").
+# A glob with no matching file is fine: Caddy then simply serves the sites above.
+import sites/*.caddy
