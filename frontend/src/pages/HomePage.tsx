@@ -10,6 +10,7 @@ import NewAlbumDialog from '../components/NewAlbumDialog'
 import { Button, Card, Chip, EmptyState, Polaroid, uiButtonClass } from '../components/ui'
 import { useCachedQuery } from '../hooks/useCachedQuery'
 import { hourInIstanbul, recentAlbums, summaryLine, welcomeTitle } from '../home/homeModel'
+import SpecialDayCard from '../home/SpecialDayCard'
 import { coverSource } from '../media/display'
 import { haptic } from '../native/haptics'
 import { albumSpan, memoryCount } from '../shelf/shelfText'
@@ -97,6 +98,8 @@ export default function HomePage() {
             <Link to="/defterler" className={uiButtonClass('ghost')}>Tüm defterler</Link>
           </div>
         </header>
+
+        <SpecialDayCard />
 
         {error && !albumList ? (
           <Card className="memhome__state" role="alert">
