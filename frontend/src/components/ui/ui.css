@@ -1,5 +1,5 @@
 /*
- * Base components of the "Romantic Stationery" design system (LS-8). Every class starts with ui-; colours, type and
+ * Base components of the "Cozy Vanilla" design system (LS-8 structure, LS-25 palette). Every class starts with ui-; colours, type and
  * depth come only from the --ui-* tokens (styles/ui-tokens.css), so light and dark work everywhere.
  */
 
@@ -128,7 +128,11 @@
 }
 
 .ui-btn--primary:hover:not(:disabled) {
-  filter: brightness(1.08);
+  background: var(--ui-primary-hover);
+}
+
+.ui-btn--primary:active:not(:disabled) {
+  background: var(--ui-primary-active);
 }
 
 .ui-btn--secondary {
@@ -158,6 +162,7 @@
 
 .ui-btn--ghost:hover:not(:disabled) {
   background: var(--ui-primary-soft);
+  color: var(--ui-primary-hover);
 }
 
 .ui-btn--danger {
@@ -372,7 +377,7 @@
   max-width: 100%;
   margin: 0; /* it is a <figure>: no browser default side margins */
   padding: 12px 12px 0;
-  background: #fffdf9; /* a real photo print stays white in dark mode */
+  background: #fffcf7; /* a real photo print stays white in dark mode */
   box-shadow: var(--ui-shadow-keepsake);
   transform: rotate(var(--ui-tilt, 0deg));
   transition: transform 220ms var(--ui-ease), box-shadow 220ms var(--ui-ease);

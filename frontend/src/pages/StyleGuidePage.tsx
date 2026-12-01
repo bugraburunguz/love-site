@@ -36,8 +36,8 @@ export default function StyleGuidePage() {
       <div className="ui-container sg__inner">
         <header className="sg__head">
           <div>
-            <div className="ui-eyebrow">Tasarım sistemi · LS-8</div>
-            <h1>Romantik Kırtasiye</h1>
+            <div className="ui-eyebrow">Tasarım sistemi · LS-8, LS-25</div>
+            <h1>Cozy Vanilla</h1>
             <p className="ui-muted">Hatıra Defterim'in ortak parçaları. Yeni ekranlar yalnızca bunları kullanır.</p>
           </div>
           <div className="sg__modes" role="group" aria-label="Görünüm">
@@ -52,9 +52,11 @@ export default function StyleGuidePage() {
         <section className="sg__section">
           <h2>Renkler</h2>
           <div className="sg__swatches">
-            {['bg', 'surface', 'surface-sunk', 'ink', 'ink-muted', 'primary', 'primary-soft', 'accent', 'gold', 'border', 'danger', 'success'].map((n) => (
+            {['bg', 'surface', 'surface-sunk', 'surface-raised', 'paper', 'ink', 'ink-muted', 'ink-faint', 'letter-ink', 'primary', 'primary-hover',
+              'primary-active', 'primary-soft', 'brand', 'secondary', 'accent', 'nature', 'gold', 'border', 'border-strong', 'danger', 'success',
+              'warning', 'info', 'shared', 'special'].map((n) => (
               <div key={n} className="sg__swatch">
-                <span className={`sg__chip sg__chip--${n}`} />
+                <span className="sg__chip" style={{ background: `var(--ui-${n})` }} />
                 <code>--ui-{n}</code>
               </div>
             ))}
@@ -68,7 +70,7 @@ export default function StyleGuidePage() {
             <h1>İkinizin hikâyesi, sayfaların arasında</h1>
             <h2>Kapadokya Kaçamağımız</h2>
             <h3>Gün doğumu ve sıcak balonlar</h3>
-            <p>Çiğdem, Şule ve Ömer ağaç gölgesinde ılık çay içti. Gövde metni Plus Jakarta Sans; başlıklar Playfair Display.</p>
+            <p>Çiğdem, Şule ve Ömer ağaç gölgesinde ılık çay içti. Gövde metni Nunito Sans; başlıklar Cormorant Garamond; el yazısı Caveat.</p>
             <p className="ui-hand">Balonları beklerken içtiğimiz kahvenin kokusu…</p>
           </Card>
         </section>

@@ -89,7 +89,7 @@
   padding: 6px max(12px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-right));
   background: color-mix(in srgb, var(--ui-surface) 94%, transparent);
   border-top: 1px solid var(--ui-border);
-  box-shadow: 0 -4px 18px rgba(74, 52, 38, 0.1);
+  box-shadow: 0 -4px 18px rgba(73, 60, 51, 0.1);
   backdrop-filter: blur(8px);
   font-family: var(--ui-font-body);
 }
