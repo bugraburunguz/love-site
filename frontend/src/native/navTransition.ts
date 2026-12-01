@@ -18,11 +18,11 @@ import { isNativeApp } from './platform'
 export type NavKind = 'tab' | 'push' | 'pop' | 'none'
 export type NavType = 'PUSH' | 'POP' | 'REPLACE'
 
-const TAB_ROOTS = new Set(['/', '/takvim', '/profil'])
+const TAB_ROOTS = new Set(['/', '/defterler', '/takvim', '/profil'])
 
 const pathOf = (url: string) => url.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
 
-/** 0 for the three tab screens, otherwise the number of path segments (/cop and /albums/x sit one level down). */
+/** 0 for the four tab screens, otherwise the number of path segments (/cop and /albums/x sit one level down). */
 function depth(path: string): number {
   if (TAB_ROOTS.has(path)) return 0
   return Math.max(1, path.split('/').filter(Boolean).length - 1)

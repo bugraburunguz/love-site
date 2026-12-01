@@ -31,6 +31,7 @@ function lazyPage(load: () => Promise<{ default: ComponentType }>) {
 }
 
 const AdminPage = lazyPage(() => import('./pages/AdminPage'))
+const HomePage = lazyPage(() => import('./pages/HomePage'))
 const AlbumsPage = lazyPage(() => import('./pages/AlbumsPage'))
 const AlbumPage = lazyPage(() => import('./pages/AlbumPage'))
 const CalendarPage = lazyPage(() => import('./pages/CalendarPage'))
@@ -40,7 +41,7 @@ const TrashPage = lazyPage(() => import('./pages/TrashPage'))
 const StickerLibraryPage = lazyPage(() => import('./pages/StickerLibraryPage'))
 
 if (isNativeApp) {
-  for (const page of [AlbumsPage, AlbumPage, CalendarPage, CalendarDayPage, ProfilePage, TrashPage, AdminPage]) {
+  for (const page of [HomePage, AlbumsPage, AlbumPage, CalendarPage, CalendarDayPage, ProfilePage, TrashPage, AdminPage]) {
     void page.preload().catch(() => undefined) // a failed preload is retried by the page's own lazy load
   }
 }
@@ -82,7 +83,8 @@ export default function App() {
       {/* design system reference: development, or the admin in production (the page checks) */}
       <Route path="/tasarim" element={<Suspense fallback={null}><StyleGuidePage /></Suspense>} />
       <Route element={<AppShell />}>
-        <Route path="/" element={<AlbumsPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/defterler" element={<AlbumsPage />} />
         <Route path="/albums/:id" element={<AlbumPage />} />
         <Route path="/takvim" element={<CalendarPage />} />
         <Route path="/takvim/gun/:date" element={<CalendarDayPage />} />

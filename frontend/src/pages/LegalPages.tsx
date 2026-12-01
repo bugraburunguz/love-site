@@ -63,7 +63,7 @@ function LegalShell({ title, updated, children }: { title: string; updated: stri
           <div ref={body}>{children}</div>
           <nav className="legal__nav">
             <Link to={user ? '/' : '/login'} className={uiButtonClass('secondary')}>
-              {user ? 'Rafa dön' : 'Giriş sayfası'}
+              {user ? 'Ana sayfaya dön' : 'Giriş sayfası'}
             </Link>
           </nav>
         </article>

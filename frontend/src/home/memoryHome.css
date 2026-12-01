@@ -1,0 +1,294 @@
+/*
+ * LS-2: "Hatıraların Evi", the home screen. Colours and fonts follow the decided Cozy Vanilla palette
+ * (docs/design/KARARLAR.md) and are set as --ui-* variables on this screen only, so Button, Card, Chip and
+ * Polaroid pick them up; the other screens keep the LS-8 palette until they are moved over.
+ * --ui-primary is #8C6252, the "hover" brown of the palette: #A47764 itself only reaches 3.8:1 on the paper.
+ */
+.memhome {
+  --ui-bg: #f5efe6;
+  --ui-surface: #fffcf7;
+  --ui-surface-sunk: #f0e7da;
+  --ui-ink: #493c33;
+  --ui-ink-muted: #6b5b4f;
+  --ui-border: #ded2c3;
+  --ui-primary: #8c6252;
+  --ui-on-primary: #fffcf7;
+  --ui-primary-soft: #f0e3d9;
+  --ui-accent: #b76e79;
+  --ui-gold: #c9a36b;
+  --ui-danger: #a3261f;
+  --ui-success: #2f6b3f;
+  --ui-focus-ring: 0 0 0 3px rgba(140, 98, 82, 0.55);
+  --ui-font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --ui-font-body: 'Nunito Sans', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .memhome {
+    --ui-bg: #1c1822;
+    --ui-surface: #2d2633;
+    --ui-surface-sunk: #231e29;
+    --ui-ink: #f1e9ee;
+    --ui-ink-muted: #bdb1ba;
+    --ui-border: #4a4052;
+    --ui-primary: #d6a0a8;
+    --ui-on-primary: #1c1822;
+    --ui-primary-soft: #3e3043;
+    --ui-accent: #b76e79;
+    --ui-gold: #d8b47a;
+    --ui-danger: #ff9a8f;
+    --ui-success: #93d3a1;
+    --ui-focus-ring: 0 0 0 3px rgba(214, 160, 168, 0.7);
+    --ui-color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] .memhome {
+  --ui-bg: #1c1822;
+  --ui-surface: #2d2633;
+  --ui-surface-sunk: #231e29;
+  --ui-ink: #f1e9ee;
+  --ui-ink-muted: #bdb1ba;
+  --ui-border: #4a4052;
+  --ui-primary: #d6a0a8;
+  --ui-on-primary: #1c1822;
+  --ui-primary-soft: #3e3043;
+  --ui-accent: #b76e79;
+  --ui-gold: #d8b47a;
+  --ui-danger: #ff9a8f;
+  --ui-success: #93d3a1;
+  --ui-focus-ring: 0 0 0 3px rgba(214, 160, 168, 0.7);
+  --ui-color-scheme: dark;
+}
+
+.memhome {
+  min-height: 100dvh;
+  /* room for the phone tab bar */
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 760px) {
+  .memhome {
+    padding-bottom: 3rem;
+  }
+}
+
+/* the display face is a light, high-contrast serif: bigger than the Playfair of the other screens */
+.memhome h1 {
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.memhome h2 {
+  font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2rem);
+  font-weight: 600;
+}
+
+.memhome :focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 3px;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.memhome__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-top: 2rem;
+}
+
+/* ---- welcome */
+
+.memhome__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.memhome__eyebrow {
+  margin: 0;
+  font-size: var(--ui-text-small);
+  letter-spacing: 0.06em;
+  text-transform: capitalize;
+  color: var(--ui-ink-muted);
+}
+
+.memhome__summary {
+  margin: 0;
+  color: var(--ui-ink-muted);
+}
+
+.memhome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.memhome__state {
+  max-width: 34rem;
+}
+
+/* ---- the two blocks below: "today in earlier years" next to the album shortcuts on wide screens */
+
+.memhome__grid {
+  display: grid;
+  gap: 2.25rem;
+}
+
+@media (min-width: 900px) {
+  .memhome__grid:has(.memhome__past) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+.memhome__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.memhome__head h2 {
+  margin-right: auto;
+}
+
+.ui .memhome__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ui-touch);
+  padding: 0 0.5rem;
+  color: var(--ui-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ui .memhome__past-link {
+  display: block;
+  max-width: 24rem;
+  padding: 0.5rem 0.25rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.memhome__hand {
+  font-family: var(--ui-font-hand);
+}
+
+/* ---- album shortcuts */
+
+.memhome__albums {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1100px) {
+  .memhome__grid:not(:has(.memhome__past)) .memhome__albums {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.memhome__album {
+  position: relative;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-card);
+}
+
+.ui .memhome__album-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  height: 100%;
+  padding: 0.625rem 0.625rem 0.875rem;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.memhome__album-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-primary-soft);
+}
+
+.memhome__album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memhome__album-cover .memhome__album-ornament {
+  object-fit: contain;
+  padding: 18%;
+  opacity: 0.85;
+}
+
+/* bookmark ribbon in the album's cover colour */
+.memhome__album-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0.75rem;
+  width: 10px;
+  height: 28px;
+  background: var(--album-color);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.memhome__album-title {
+  font-family: var(--ui-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.memhome__album-meta {
+  font-size: var(--ui-text-small);
+  color: var(--ui-ink-muted);
+}
+
+/* ---- motion: only for people who have not asked for less of it */
+
+@media (prefers-reduced-motion: no-preference) {
+  .memhome__rise {
+    animation: memhome-rise 420ms var(--ui-ease) both;
+  }
+
+  .memhome__past { animation-delay: 60ms; }
+  .memhome__recent { animation-delay: 120ms; }
+
+  .memhome__album {
+    transition: transform 200ms var(--ui-ease), box-shadow 200ms var(--ui-ease);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .memhome__album:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ui-shadow-raised);
+  }
+}
+
+@keyframes memhome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

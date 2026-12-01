@@ -49,6 +49,8 @@ describe('backAction', () => {
 describe('navKind', () => {
   it('cross-fades between the three tabs', () => {
     expect(navKind('/', '/takvim')).toBe('tab')
+    expect(navKind('/', '/defterler')).toBe('tab')
+    expect(navKind('/defterler', '/albums/a1')).toBe('push')
     expect(navKind('/profil', '/')).toBe('tab')
   })
 
