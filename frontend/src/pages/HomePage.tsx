@@ -116,7 +116,7 @@ export default function HomePage() {
             <PastToday />
             <section className="memhome__recent memhome__rise" aria-labelledby="memhome-recent">
               <div className="memhome__head">
-                <h2 id="memhome-recent">Son değişen defterler</h2>
+                <h2 id="memhome-recent">Defterlerin</h2>
                 <Link to="/defterler" className="memhome__more">Tümü</Link>
               </div>
               <ul className="memhome__albums">

@@ -121,6 +121,8 @@ def calendar_check(page: Page, ctx: BrowserContext) -> None:
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto("/")
     expect(page.locator(".bottom-tabs")).to_be_visible()
+    expect(page.locator(".bottom-tabs a")).to_have_count(4)
+    expect(page.locator(".memhome h1")).to_be_visible()
     expect(page.locator(".app-header").get_by_role("link", name="Takvim")).to_be_hidden()
     page.wait_for_timeout(500)
     page.screenshot(path=str(OUT / "home-tabs-phone.png"))
