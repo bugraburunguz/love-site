@@ -92,7 +92,7 @@
 }
 
 .album-bar__btn[aria-pressed='true'] {
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover);
   background: var(--ui-primary-soft);
 }
 

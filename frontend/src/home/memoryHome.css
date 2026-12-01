@@ -1,66 +1,7 @@
 /*
- * LS-2: "Hatıraların Evi", the home screen. Colours and fonts follow the decided Cozy Vanilla palette
- * (docs/design/KARARLAR.md) and are set as --ui-* variables on this screen only, so Button, Card, Chip and
- * Polaroid pick them up; the other screens keep the LS-8 palette until they are moved over.
- * --ui-primary is #8C6252, the "hover" brown of the palette: #A47764 itself only reaches 3.8:1 on the paper.
+ * LS-2: "Hatıraların Evi", the home screen. Colours and fonts come from the app-wide --ui-* tokens (styles/ui-tokens.css,
+ * Cozy Vanilla since LS-25); this file only lays the screen out.
  */
-.memhome {
-  --ui-bg: #f5efe6;
-  --ui-surface: #fffcf7;
-  --ui-surface-sunk: #f0e7da;
-  --ui-ink: #493c33;
-  --ui-ink-muted: #6b5b4f;
-  --ui-border: #ded2c3;
-  --ui-primary: #8c6252;
-  --ui-on-primary: #fffcf7;
-  --ui-primary-soft: #f0e3d9;
-  --ui-accent: #b76e79;
-  --ui-gold: #c9a36b;
-  --ui-danger: #a3261f;
-  --ui-success: #2f6b3f;
-  --ui-focus-ring: 0 0 0 3px rgba(140, 98, 82, 0.55);
-  --ui-font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --ui-font-body: 'Nunito Sans', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .memhome {
-    --ui-bg: #1c1822;
-    --ui-surface: #2d2633;
-    --ui-surface-sunk: #231e29;
-    --ui-ink: #f1e9ee;
-    --ui-ink-muted: #bdb1ba;
-    --ui-border: #4a4052;
-    --ui-primary: #d6a0a8;
-    --ui-on-primary: #1c1822;
-    --ui-primary-soft: #3e3043;
-    --ui-accent: #b76e79;
-    --ui-gold: #d8b47a;
-    --ui-danger: #ff9a8f;
-    --ui-success: #93d3a1;
-    --ui-focus-ring: 0 0 0 3px rgba(214, 160, 168, 0.7);
-    --ui-color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] .memhome {
-  --ui-bg: #1c1822;
-  --ui-surface: #2d2633;
-  --ui-surface-sunk: #231e29;
-  --ui-ink: #f1e9ee;
-  --ui-ink-muted: #bdb1ba;
-  --ui-border: #4a4052;
-  --ui-primary: #d6a0a8;
-  --ui-on-primary: #1c1822;
-  --ui-primary-soft: #3e3043;
-  --ui-accent: #b76e79;
-  --ui-gold: #d8b47a;
-  --ui-danger: #ff9a8f;
-  --ui-success: #93d3a1;
-  --ui-focus-ring: 0 0 0 3px rgba(214, 160, 168, 0.7);
-  --ui-color-scheme: dark;
-}
-
 .memhome {
   min-height: 100dvh;
   /* room for the phone tab bar */
@@ -73,7 +14,7 @@
   }
 }
 
-/* the display face is a light, high-contrast serif: bigger than the Playfair of the other screens */
+/* the display face is a light, high-contrast serif: bigger than the other screens' headings */
 .memhome h1 {
   font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
   font-weight: 600;

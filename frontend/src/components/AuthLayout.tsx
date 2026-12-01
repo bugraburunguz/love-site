@@ -15,7 +15,7 @@ export function Brand({ to = '/' }: { to?: string }) {
 
 interface Props {
   children: ReactNode
-  /** the burgundy cover panel next to the form (sign-in); without it the card is a single letter (signup, invite) */
+  /** the brown cover panel next to the form (sign-in); without it the card is a single letter (signup, invite) */
   cover?: ReactNode
   wide?: boolean
 }

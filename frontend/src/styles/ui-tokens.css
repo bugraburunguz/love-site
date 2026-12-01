@@ -1,34 +1,53 @@
 /*
- * "Romantic Stationery": the design system of the app chrome (shelf, calendar, forms, dialogs, admin) from the Stitch
- * designs, LS-8. Album pages keep their own per-theme variables (tokens.css + themes/); these --ui-* variables are what
- * new and redesigned screens use. Colour pairs are checked for contrast in uiTokens.test.ts, light and dark.
+ * "Cozy Vanilla": the design system of the app chrome (home, shelf, calendar, forms, dialogs, admin), LS-8 structure with the
+ * LS-25 palette (the owner's Cozy Vanilla decision). Danger and success are a step darker than the palette's #B94A48 / #527A5B so they stay AA on the page background and the sunk fill too. Album pages keep their own per-theme variables (tokens.css + themes/); these --ui-*
+ * variables are the only place the app colours live. Colour pairs are checked for contrast in uiTokens.test.ts, light and dark.
  *
- * Dark mode ("Gece okuması") follows the system unless <html data-theme="light|dark"> forces one (styles/colorMode.ts).
+ * #A47764 (--ui-brand) is the brand brown but only reaches 3.8:1 on the paper, so it is for ornaments, never for text or
+ * buttons. --ui-primary (#8C6252) is the same brown deep enough for text, buttons and focus (AA).
+ * --ui-ink-faint and the indicator colours (warning, info, shared, special, nature) are 3:1 icon/dot/border colours, not text.
+ *
+ * Dark mode "Midnight Letters" follows the system unless <html data-theme="light|dark"> forces one (styles/colorMode.ts).
  */
 :root {
   /* paper and ink */
-  --ui-bg: #f7f0e6;
-  --ui-surface: #fffdf9;
-  --ui-surface-sunk: #fff1ea;
-  --ui-ink: #4a3426;
-  --ui-ink-muted: #75594a;
-  --ui-border: #e3d4c1;
-  /* deep burgundy: actions, titles, focus */
-  --ui-primary: #7a2e3a;
-  --ui-on-primary: #fffdf9;
-  --ui-primary-soft: #f6dedb;
-  /* dusty rose and muted gold: ornaments only, never text */
-  --ui-accent: #d9a5a0;
-  --ui-gold: #c9a36b;
-  --ui-danger: #a3261f;
-  --ui-success: #2f6b3f;
-  --ui-scrim: rgba(31, 23, 20, 0.4);
-  --ui-washi: rgba(217, 165, 160, 0.55);
-  --ui-washi-kraft: rgba(201, 163, 107, 0.45);
+  --ui-bg: #f5efe6;
+  --ui-surface: #fffcf7;
+  --ui-surface-sunk: #ede5d9;
+  --ui-surface-raised: #ffffff;
+  --ui-ink: #493c33;
+  --ui-ink-muted: #756459;
+  --ui-ink-faint: #8c796b;
+  --ui-border: #ded2c3;
+  --ui-border-strong: #c9b8a5;
+  --ui-paper: #fffaf2;
+  --ui-letter-ink: #4b3733;
+  /* warm brown: actions, titles, focus */
+  --ui-primary: #8c6252;
+  --ui-primary-hover: #795244;
+  --ui-primary-active: #6b4739;
+  --ui-on-primary: #ffffff;
+  --ui-primary-soft: #f0e3d9;
+  --ui-brand: #a47764;
+  /* ornaments only, never text */
+  --ui-secondary: #c9ae91;
+  --ui-accent: #b76e79;
+  --ui-nature: #829478;
+  --ui-gold: #c5a572;
+  /* status */
+  --ui-danger: #a94341;
+  --ui-success: #487052;
+  --ui-warning: #a8752b;
+  --ui-info: #547a9a;
+  --ui-shared: #9474b5;
+  --ui-special: #b76e79;
+  --ui-scrim: rgba(36, 28, 24, 0.4);
+  --ui-washi: rgba(183, 110, 121, 0.45);
+  --ui-washi-kraft: rgba(197, 165, 114, 0.45);
 
   /* typography */
-  --ui-font-display: 'Playfair Display', 'Times New Roman', serif;
-  --ui-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --ui-font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ui-font-hand: 'Caveat', 'Comic Sans MS', cursive;
   --ui-text-xl: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
   --ui-text-lg: clamp(1.5rem, 1.2rem + 1vw, 2rem);
@@ -48,10 +67,10 @@
   --ui-radius-full: 9999px;
 
   /* depth: warm umber shadows, never grey */
-  --ui-shadow-card: 0 4px 20px -2px rgba(74, 52, 38, 0.06);
-  --ui-shadow-keepsake: 0 2px 4px rgba(74, 52, 38, 0.08), 0 8px 24px -4px rgba(74, 52, 38, 0.12);
-  --ui-shadow-raised: 0 12px 40px -8px rgba(74, 52, 38, 0.22);
-  --ui-focus-ring: 0 0 0 3px rgba(122, 46, 58, 0.18);
+  --ui-shadow-card: 0 4px 20px -2px rgba(73, 60, 51, 0.07);
+  --ui-shadow-keepsake: 0 2px 4px rgba(73, 60, 51, 0.08), 0 8px 24px -4px rgba(73, 60, 51, 0.12);
+  --ui-shadow-raised: 0 12px 40px -8px rgba(73, 60, 51, 0.22);
+  --ui-focus-ring: 0 0 0 3px rgba(140, 98, 82, 0.45);
 
   /* layout */
   --ui-max-width: 1200px;
@@ -76,50 +95,78 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ui-bg: #1f1714;
-    --ui-surface: #2a201c;
-    --ui-surface-sunk: #18110f;
-    --ui-ink: #f3e9dc;
-    --ui-ink-muted: #c4b2a2;
-    --ui-border: #4a3a31;
-    --ui-primary: #eba7b0;
-    --ui-on-primary: #2a1013;
-    --ui-primary-soft: #4a2a2e;
-    --ui-accent: #b97f7a;
-    --ui-gold: #d8b47a;
+    --ui-bg: #1c1822;
+    --ui-surface: #2d2633;
+    --ui-surface-sunk: #241f2a;
+    --ui-surface-raised: #39313f;
+    --ui-ink: #f2e7e4;
+    --ui-ink-muted: #c9b9c4;
+    --ui-ink-faint: #a99ba8;
+    --ui-border: #493d50;
+    --ui-border-strong: #5f5068;
+    --ui-paper: #39313f;
+    --ui-letter-ink: #f2e7e4;
+    --ui-primary: #d6a0a8;
+    --ui-primary-hover: #e3b4bb;
+    --ui-primary-active: #c98f98;
+    --ui-on-primary: #1c1822;
+    --ui-primary-soft: #3e3043;
+    --ui-brand: #d6a0a8;
+    --ui-secondary: #a69ac4;
+    --ui-accent: #c98893;
+    --ui-nature: #9db093;
+    --ui-gold: #c8aa76;
     --ui-danger: #ff9a8f;
     --ui-success: #93d3a1;
+    --ui-warning: #e0b063;
+    --ui-info: #8db6d8;
+    --ui-shared: #b9a0d9;
+    --ui-special: #e0a0aa;
     --ui-scrim: rgba(0, 0, 0, 0.55);
-    --ui-washi: rgba(185, 127, 122, 0.45);
-    --ui-washi-kraft: rgba(216, 180, 122, 0.35);
+    --ui-washi: rgba(201, 136, 147, 0.45);
+    --ui-washi-kraft: rgba(200, 170, 118, 0.35);
     --ui-shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
     --ui-shadow-keepsake: 0 2px 4px rgba(0, 0, 0, 0.3), 0 8px 24px -4px rgba(0, 0, 0, 0.45);
     --ui-shadow-raised: 0 12px 40px -8px rgba(0, 0, 0, 0.6);
-    --ui-focus-ring: 0 0 0 3px rgba(235, 167, 176, 0.3);
+    --ui-focus-ring: 0 0 0 3px rgba(214, 160, 168, 0.55);
     --ui-color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --ui-bg: #1f1714;
-  --ui-surface: #2a201c;
-  --ui-surface-sunk: #18110f;
-  --ui-ink: #f3e9dc;
-  --ui-ink-muted: #c4b2a2;
-  --ui-border: #4a3a31;
-  --ui-primary: #eba7b0;
-  --ui-on-primary: #2a1013;
-  --ui-primary-soft: #4a2a2e;
-  --ui-accent: #b97f7a;
-  --ui-gold: #d8b47a;
+  --ui-bg: #1c1822;
+  --ui-surface: #2d2633;
+  --ui-surface-sunk: #241f2a;
+  --ui-surface-raised: #39313f;
+  --ui-ink: #f2e7e4;
+  --ui-ink-muted: #c9b9c4;
+  --ui-ink-faint: #a99ba8;
+  --ui-border: #493d50;
+  --ui-border-strong: #5f5068;
+  --ui-paper: #39313f;
+  --ui-letter-ink: #f2e7e4;
+  --ui-primary: #d6a0a8;
+  --ui-primary-hover: #e3b4bb;
+  --ui-primary-active: #c98f98;
+  --ui-on-primary: #1c1822;
+  --ui-primary-soft: #3e3043;
+  --ui-brand: #d6a0a8;
+  --ui-secondary: #a69ac4;
+  --ui-accent: #c98893;
+  --ui-nature: #9db093;
+  --ui-gold: #c8aa76;
   --ui-danger: #ff9a8f;
   --ui-success: #93d3a1;
+  --ui-warning: #e0b063;
+  --ui-info: #8db6d8;
+  --ui-shared: #b9a0d9;
+  --ui-special: #e0a0aa;
   --ui-scrim: rgba(0, 0, 0, 0.55);
-  --ui-washi: rgba(185, 127, 122, 0.45);
-  --ui-washi-kraft: rgba(216, 180, 122, 0.35);
+  --ui-washi: rgba(201, 136, 147, 0.45);
+  --ui-washi-kraft: rgba(200, 170, 118, 0.35);
   --ui-shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   --ui-shadow-keepsake: 0 2px 4px rgba(0, 0, 0, 0.3), 0 8px 24px -4px rgba(0, 0, 0, 0.45);
   --ui-shadow-raised: 0 12px 40px -8px rgba(0, 0, 0, 0.6);
-  --ui-focus-ring: 0 0 0 3px rgba(235, 167, 176, 0.3);
+  --ui-focus-ring: 0 0 0 3px rgba(214, 160, 168, 0.55);
   --ui-color-scheme: dark;
 }
