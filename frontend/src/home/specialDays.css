@@ -1,0 +1,121 @@
+/* LS-27: the special-day counter of the home page. Colours only from the --ui-* variables. */
+.specday {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg, 1.25rem);
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+}
+
+.specday--quiet {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-ink-muted);
+  font-size: var(--ui-text-small);
+}
+
+.specday--near {
+  background: var(--ui-primary-soft);
+  border-color: var(--ui-gold);
+}
+
+.specday__eyebrow {
+  margin: 0;
+  font-size: var(--ui-text-small);
+  letter-spacing: 0.06em;
+  color: var(--ui-ink-muted);
+}
+
+.specday__body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  width: 100%;
+}
+
+.specday__icon {
+  display: inline-flex;
+  color: var(--ui-primary);
+}
+
+.specday__text {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.specday__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.specday__date,
+.specday__line {
+  margin: 0;
+  color: var(--ui-ink-muted);
+  font-size: var(--ui-text-small);
+}
+
+.specday__count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: var(--ui-font-display);
+  color: var(--ui-primary);
+}
+
+.specday__num {
+  font-size: clamp(3rem, 2.4rem + 3vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.specday--calm .specday__num {
+  font-size: clamp(2.25rem, 2rem + 1.5vw, 3rem);
+  color: var(--ui-ink-muted);
+}
+
+.specday__word {
+  font-size: clamp(2rem, 1.6rem + 2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.specday__unit {
+  font-family: var(--ui-font-body);
+  font-size: var(--ui-text-small);
+  color: var(--ui-ink-muted);
+}
+
+.specday__link {
+  padding: 0.5rem 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--ui-text-small);
+  color: var(--ui-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* a short glow each time the home page opens on the day itself, and only when the person has not asked for less motion (the class is not set then either) */
+@media (prefers-reduced-motion: no-preference) {
+  .specday--celebrate .specday__word {
+    animation: specday-glow 1600ms var(--ui-ease, ease-out) 1 both;
+  }
+}
+
+@keyframes specday-glow {
+  0% { transform: scale(0.94); opacity: 0; }
+  40% { transform: scale(1.06); opacity: 1; text-shadow: 0 0 18px var(--ui-gold); }
+  100% { transform: scale(1); text-shadow: 0 0 0 transparent; }
+}
