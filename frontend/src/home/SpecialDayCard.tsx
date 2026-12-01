@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { listSpecialDays, type SpecialDay } from '../api/calendar'
 import { longDate } from '../calendar/calendarMath'
 import SpecialDaysDialog from '../components/calendar/SpecialDaysDialog'
@@ -10,44 +10,47 @@ import './specialDays.css'
 /** Within this many days the upcoming day is the highlight of the page; further away it stays quiet. */
 const NEAR_DAYS = 30
 
-type Load = { state: 'loading' } | { state: 'error' } | { state: 'ready'; days: SpecialDay[] }
-
 /**
  * The next special day as a quiet typographic counter. No streaks, scores or nagging: with nothing to count there is
  * one gentle link, and a failed request never blocks the rest of the home page.
  */
 export default function SpecialDayCard() {
-  const [load, setLoad] = useState<Load>({ state: 'loading' })
+  // the last good list stays when a later request fails, so the card does not vanish under an open dialog
+  const [days, setDays] = useState<SpecialDay[] | null>(null)
+  const [failed, setFailed] = useState(false)
   const [managing, setManaging] = useState(false)
   const reduced = useReducedMotion()
   const today = istanbulDay(new Date())
+  const seq = useRef(0)
 
   const reload = useCallback(() => {
+    const mine = ++seq.current
     listSpecialDays().then(
-      (days) => setLoad({ state: 'ready', days }),
-      () => setLoad({ state: 'error' }),
+      (list) => { if (mine === seq.current) { setDays(list); setFailed(false) } },
+      () => { if (mine === seq.current) setFailed(true) },
     )
   }, [])
   useEffect(reload, [reload])
 
-  const days = load.state === 'ready' ? load.days : null
   const upcoming = useMemo(() => (days ? pickUpcoming(days, today) : null), [days, today])
   const past = useMemo(() => (days && !upcoming ? pickLatestPast(days, today) : null), [days, upcoming, today])
 
-  if (load.state === 'loading') return null
-  if (load.state === 'error') {
-    return (
+  // one stable place for the dialog, so switching the card's layout never remounts it
+  const dialog = managing && <SpecialDaysDialog onChanged={reload} onClose={() => setManaging(false)} />
+  const wrap = (card: ReactNode) => <>{card}{dialog}</>
+
+  if (!days) {
+    // still loading: nothing (no flicker); failed: one quiet line that keeps its place while retrying
+    return failed ? wrap(
       <p className="specday specday--quiet" role="status">
         Özel günlerin şu an okunamadı.{' '}
-        <button type="button" className="specday__link" onClick={() => { setLoad({ state: 'loading' }); reload() }}>Tekrar dene</button>
-      </p>
-    )
+        <button type="button" className="specday__link" onClick={reload}>Tekrar dene</button>
+      </p>,
+    ) : wrap(null)
   }
 
-  const dialog = managing && <SpecialDaysDialog onChanged={reload} onClose={() => setManaging(false)} />
-
   if (!upcoming) {
-    return (
+    return wrap(
       <section className="specday specday--quiet memhome__rise" aria-label="Özel günler">
         {past ? (
           <p className="specday__line">
@@ -55,10 +58,9 @@ export default function SpecialDayCard() {
           </p>
         ) : null}
         <button type="button" className="specday__link" onClick={() => setManaging(true)}>
-          {days && days.length > 0 ? 'Özel günler' : 'İlk özel gününü ekle'}
+          {days.length > 0 ? 'Özel günler' : 'İlk özel gününü ekle'}
         </button>
-        {dialog}
-      </section>
+      </section>,
     )
   }
 
@@ -69,7 +71,7 @@ export default function SpecialDayCard() {
     .filter(Boolean).join(' ')
   const note = years > 0 ? `${years}. yıl dönümü` : null
 
-  return (
+  return wrap(
     <section className={cls} aria-label="Yaklaşan özel gün">
       <p className="specday__eyebrow">{isToday ? 'Bugün' : 'Yaklaşan özel gün'}</p>
       <div className="specday__body">
@@ -78,7 +80,7 @@ export default function SpecialDayCard() {
           <h2 className="specday__title">{day.title}</h2>
           <p className="specday__date">{longDate(date)}{note ? ` · ${note}` : ''}</p>
         </div>
-        <p className="specday__count" aria-live="polite">
+        <p className="specday__count">
           {isToday || daysLeft === 1 ? (
             <span className="specday__word">{countdownLabel(daysLeft)}</span>
           ) : (
@@ -90,7 +92,6 @@ export default function SpecialDayCard() {
         </p>
       </div>
       <button type="button" className="specday__link" onClick={() => setManaging(true)}>Özel günler</button>
-      {dialog}
-    </section>
+    </section>,
   )
 }

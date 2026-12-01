@@ -51,7 +51,7 @@ export function pickUpcoming(days: readonly SpecialDay[], today: string): Upcomi
   for (const d of days) {
     const o = nextOccurrence(d, today)
     if (!o) continue
-    if (!best || o.daysLeft < best.daysLeft || (o.daysLeft === best.daysLeft && o.day.title.localeCompare(best.day.title, 'tr') < 0)) best = o
+    if (!best || o.daysLeft < best.daysLeft || (o.daysLeft === best.daysLeft && o.day.title < best.day.title /* same order as the backend (String.compareTo) */)) best = o
   }
   return best
 }

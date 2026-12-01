@@ -107,7 +107,7 @@
   cursor: pointer;
 }
 
-/* once, on the day itself, and only when the person has not asked for less motion (the class is not set then either) */
+/* a short glow each time the home page opens on the day itself, and only when the person has not asked for less motion (the class is not set then either) */
 @media (prefers-reduced-motion: no-preference) {
   .specday--celebrate .specday__word {
     animation: specday-glow 1600ms var(--ui-ease, ease-out) 1 both;
