@@ -594,7 +594,7 @@ textarea.day-note__text::placeholder {
   padding: 0.625rem 0.75rem;
   border-radius: var(--ui-radius-md);
   background: var(--ui-surface-sunk);
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover);
 }
 
 .special-days__list li > :first-child { grid-area: icon; }

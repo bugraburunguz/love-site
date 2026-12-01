@@ -47,8 +47,8 @@ describe('ui tokens (Cozy Vanilla)', () => {
       '--ui-ink': '#493c33', '--ui-ink-muted': '#756459', '--ui-ink-faint': '#8c796b', '--ui-brand': '#a47764',
       '--ui-primary-soft': '#f0e3d9', '--ui-on-primary': '#ffffff', '--ui-secondary': '#c9ae91', '--ui-accent': '#b76e79',
       '--ui-nature': '#829478', '--ui-gold': '#c5a572', '--ui-border': '#ded2c3', '--ui-border-strong': '#c9b8a5',
-      '--ui-paper': '#fffaf2', '--ui-letter-ink': '#4b3733', '--ui-success': '#527a5b', '--ui-warning': '#a8752b',
-      '--ui-danger': '#b94a48', '--ui-info': '#547a9a', '--ui-shared': '#9474b5', '--ui-special': '#b76e79',
+      '--ui-paper': '#fffaf2', '--ui-letter-ink': '#4b3733', '--ui-success': '#487052', '--ui-warning': '#a8752b',
+      '--ui-danger': '#a94341', '--ui-info': '#547a9a', '--ui-shared': '#9474b5', '--ui-special': '#b76e79',
     })
     expect(darkAuto).toMatchObject({
       '--ui-primary': '#d6a0a8', '--ui-secondary': '#a69ac4', '--ui-gold': '#c8aa76', '--ui-bg': '#1c1822',
@@ -85,8 +85,11 @@ describe('ui tokens (Cozy Vanilla)', () => {
       }
       // the only colours that may carry text besides ink: danger and success
       for (const status of ['--ui-danger', '--ui-success']) {
-        expect(contrast(t[status], t['--ui-surface']), `${status} on surface`).toBeGreaterThanOrEqual(4.5)
+        for (const ground of ['--ui-surface', '--ui-bg', '--ui-surface-sunk']) {
+          expect(contrast(t[status], t[ground]), `${status} on ${ground}`).toBeGreaterThanOrEqual(4.5)
+        }
       }
+      expect(contrast(t['--ui-primary-hover'], t['--ui-surface-sunk'])).toBeGreaterThanOrEqual(4.5)
       expect(contrast(t['--ui-ink'], t['--ui-primary-soft'])).toBeGreaterThanOrEqual(4.5)
       expect(contrast(t['--ui-primary-hover'], t['--ui-primary-soft'])).toBeGreaterThanOrEqual(4.5)
     })
@@ -125,6 +128,17 @@ describe('no screen keeps its own palette', () => {
     for (const file of cssFiles) {
       const text = readFileSync(file, 'utf8')
       expect(text, file).not.toMatch(/--ui-(bg|surface|ink|primary|accent|gold|border|danger|success)[\w-]*\s*:/)
+    }
+  })
+
+  it('text on the soft fill uses the darker brown (--ui-primary is only 4.2:1 on --ui-primary-soft)', () => {
+    for (const file of cssFiles) {
+      for (const rule of readFileSync(file, 'utf8').split('}')) {
+        if (/background:\s*var\(--ui-primary-soft\)/.test(rule)) {
+          expect(rule, file).not.toMatch(/[^-]color:\s*var\(--ui-primary\)/)
+          expect(rule, file).not.toMatch(/[^-]color:\s*var\(--ui-ink-muted\)/)
+        }
+      }
     }
   })
 

@@ -113,7 +113,7 @@
 }
 
 .bottom-tabs__tab.active {
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover); /* AA on --ui-primary-soft (--ui-primary is 4.2:1 there) */
   font-weight: 600;
   background: var(--ui-primary-soft);
 }

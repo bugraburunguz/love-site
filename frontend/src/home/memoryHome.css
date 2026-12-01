@@ -14,7 +14,7 @@
   }
 }
 
-/* the display face is a light, high-contrast serif: bigger than the Playfair of the other screens */
+/* the display face is a light, high-contrast serif: bigger than the other screens' headings */
 .memhome h1 {
   font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
   font-weight: 600;

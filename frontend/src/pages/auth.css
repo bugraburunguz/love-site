@@ -191,8 +191,8 @@
   padding: 2.5rem clamp(1.25rem, 4vw, 3rem);
   background:
     radial-gradient(circle at 1px 1px, rgba(255, 235, 220, 0.09) 1px, transparent 0) 0 0 / 18px 18px,
-    linear-gradient(160deg, #8c6252, #5e4033);
-  color: #f6ebe0;
+    linear-gradient(160deg, #795244, #5e4033);
+  color: #fffaf2;
 }
 
 .auth__cover h1 {
@@ -204,13 +204,13 @@
 .auth__cover h1 em {
   display: block;
   font-weight: 500;
-  color: #f0d4d8;
+  color: #fffaf2;
 }
 
 .auth__cover p {
   max-width: 34ch;
   margin: 0;
-  color: rgba(255, 250, 242, 0.88);
+  color: #fffaf2;
 }
 
 .auth__seal {
@@ -227,7 +227,7 @@
 }
 
 .auth__cover .ui-eyebrow {
-  color: #f0d4d8;
+  color: #fffaf2;
 }
 
 @media (max-width: 879px) {
@@ -576,7 +576,7 @@
   height: 44px;
   border-radius: var(--ui-radius-md);
   background: var(--ui-primary-soft);
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover);
   font-size: 1.25rem;
 }
 

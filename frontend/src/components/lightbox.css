@@ -52,7 +52,7 @@
 }
 
 .lightbox__icon:focus-visible {
-  outline: 2px solid #ffd8de;
+  outline: 2px solid #f0d4d8;
   outline-offset: 2px;
 }
 
@@ -187,7 +187,7 @@
 }
 
 .lightbox__error {
-  color: #ffb4bd;
+  color: #ff9a8f; /* the dark danger tone: the lightbox is always dark */
 }
 
 @media (max-width: 700px) {

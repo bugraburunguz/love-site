@@ -1,6 +1,6 @@
 /*
  * "Cozy Vanilla": the design system of the app chrome (home, shelf, calendar, forms, dialogs, admin), LS-8 structure with the
- * LS-25 palette (docs/design/KARARLAR.md). Album pages keep their own per-theme variables (tokens.css + themes/); these --ui-*
+ * LS-25 palette (the owner's Cozy Vanilla decision). Danger and success are a step darker than the palette's #B94A48 / #527A5B so they stay AA on the page background and the sunk fill too. Album pages keep their own per-theme variables (tokens.css + themes/); these --ui-*
  * variables are the only place the app colours live. Colour pairs are checked for contrast in uiTokens.test.ts, light and dark.
  *
  * #A47764 (--ui-brand) is the brand brown but only reaches 3.8:1 on the paper, so it is for ornaments, never for text or
@@ -35,8 +35,8 @@
   --ui-nature: #829478;
   --ui-gold: #c5a572;
   /* status */
-  --ui-danger: #b94a48;
-  --ui-success: #527a5b;
+  --ui-danger: #a94341;
+  --ui-success: #487052;
   --ui-warning: #a8752b;
   --ui-info: #547a9a;
   --ui-shared: #9474b5;

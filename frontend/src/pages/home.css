@@ -53,7 +53,7 @@
   height: 32px;
   border-radius: 50%;
   background: var(--ui-primary-soft);
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover);
   font-size: 1rem;
   font-style: normal;
 }
