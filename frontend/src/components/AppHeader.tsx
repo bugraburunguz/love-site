@@ -50,7 +50,8 @@ export default function AppHeader({ title, back, action }: Props) {
         </div>
         {title && <p className="app-header__title" aria-hidden="true">{title}</p>}
         <nav className="app-header__nav" aria-label="Ana bölümler">
-          <NavLink to="/" end className="app-header__link">Raf</NavLink>
+          <NavLink to="/" end className="app-header__link">Ana sayfa</NavLink>
+          <NavLink to="/defterler" className="app-header__link">Raf</NavLink>
           <NavLink to="/takvim" className="app-header__link">Takvim</NavLink>
         </nav>
         <div className="app-header__trail">

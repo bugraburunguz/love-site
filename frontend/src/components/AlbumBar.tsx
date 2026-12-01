@@ -45,7 +45,7 @@ export default function AlbumBar(p: Props) {
         {p.editing ? (
           <button type="button" className={uiButtonClass('ghost', 'sm')} onClick={p.onToggleEdit}>‹ Bitir</button>
         ) : (
-          <Link to="/" className={uiButtonClass('ghost', 'sm')}>‹ Raf</Link>
+          <Link to="/defterler" className={uiButtonClass('ghost', 'sm')}>‹ Raf</Link>
         )}
         <div className="album-bar__titles">
           <h1 className="album-bar__title">{p.title}</h1>

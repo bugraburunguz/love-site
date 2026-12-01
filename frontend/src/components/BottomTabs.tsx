@@ -19,6 +19,10 @@ export default function BottomTabs() {
   return (
     <nav className="bottom-tabs" aria-label="Ana bölümler">
       <Link {...props('/')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5H4z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+        <span>Ana sayfa</span>
+      </Link>
+      <Link {...props('/defterler')}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6l3.5-1 3 13-3.5 1z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
         <span>Raf</span>
       </Link>

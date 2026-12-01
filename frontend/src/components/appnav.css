@@ -85,7 +85,7 @@
   bottom: 0;
   z-index: calc(var(--z-controls) + 3);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding: 6px max(12px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-right));
   background: color-mix(in srgb, var(--ui-surface) 94%, transparent);
   border-top: 1px solid var(--ui-border);

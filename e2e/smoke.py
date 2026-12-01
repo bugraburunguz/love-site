@@ -210,7 +210,7 @@ def calendar_check(page: Page, ctx: BrowserContext) -> None:
     page.set_viewport_size({"width": 1440, "height": 900})
     page.goto(f"/takvim?ay={today:%Y-%m}")
     page.locator(".app-header").get_by_role("link", name="Raf").click()
-    page.wait_for_url(f"{BASE}/")
+    page.wait_for_url(f"{BASE}/defterler")
     assert page.evaluate("getComputedStyle(document.querySelector('.home')).display") == "block", "the shelf took the calendar's layout"
     page.set_viewport_size({"width": 1280, "height": 900})
 
@@ -291,6 +291,8 @@ def main() -> int:
         again.close()
 
         step("an album for each theme")
+        # "/" is the memory home (LS-2); the albums are listed on the shelf
+        a.goto("/defterler")
         a.get_by_role("button", name="Yeni albüm", exact=True).click()
         names = [t.inner_text().strip().split("\n")[-1] for t in a.locator(".theme-card").all()]
         assert len(names) == 6, f"expected 6 themes, got {names}"

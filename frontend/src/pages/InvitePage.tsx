@@ -48,7 +48,7 @@ export default function InvitePage() {
           <span className="auth__seal" aria-hidden="true">♥</span>
           <h1>Zaten bir alana üyesin</h1>
           <p>Bu davet bağlantısını kullanmak için önce çıkış yapman gerekir.</p>
-          <Link to="/" className={uiButtonClass('secondary')}>Albümlerime dön</Link>
+          <Link to="/" className={uiButtonClass('secondary')}>Ana sayfaya dön</Link>
         </div>
       </AuthLayout>
     )

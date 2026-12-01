@@ -43,7 +43,7 @@ export default function ErrorScreen({ kind }: { kind: ErrorKind }) {
         <h1>{text.title}</h1>
         <p className="error-screen__body">{text.body}</p>
         <div className="error-screen__actions">
-          <Link to="/" className={uiButtonClass('primary')}>Rafa dön</Link>
+          <Link to="/" className={uiButtonClass('primary')}>Ana sayfaya dön</Link>
           {kind === 'error' && (
             <button type="button" className={uiButtonClass('secondary')} onClick={() => window.location.reload()}>
               Sayfayı yenile

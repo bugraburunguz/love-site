@@ -18,7 +18,7 @@ import { isNativeApp } from './platform'
 export type NavKind = 'tab' | 'push' | 'pop' | 'none'
 export type NavType = 'PUSH' | 'POP' | 'REPLACE'
 
-const TAB_ROOTS = new Set(['/', '/takvim', '/profil'])
+const TAB_ROOTS = new Set(['/', '/defterler', '/takvim', '/profil'])
 
 const pathOf = (url: string) => url.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
 
