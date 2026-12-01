@@ -37,6 +37,7 @@ const CalendarPage = lazyPage(() => import('./pages/CalendarPage'))
 const CalendarDayPage = lazyPage(() => import('./pages/CalendarDayPage'))
 const ProfilePage = lazyPage(() => import('./pages/ProfilePage'))
 const TrashPage = lazyPage(() => import('./pages/TrashPage'))
+const StickerLibraryPage = lazyPage(() => import('./pages/StickerLibraryPage'))
 
 if (isNativeApp) {
   for (const page of [AlbumsPage, AlbumPage, CalendarPage, CalendarDayPage, ProfilePage, TrashPage, AdminPage]) {
@@ -87,6 +88,7 @@ export default function App() {
         <Route path="/takvim/gun/:date" element={<CalendarDayPage />} />
         <Route path="/profil" element={<ProfilePage />} />
         <Route path="/cop" element={<TrashPage />} />
+        <Route path="/stickerlar" element={<StickerLibraryPage />} />
         <Route path="/admin" element={<AdminPage />} />
       </Route>
       <Route path="*" element={<ErrorScreen kind="notfound" />} />

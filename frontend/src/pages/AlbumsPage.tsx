@@ -195,6 +195,7 @@ export default function AlbumsPage() {
             <Meter label="Anı sandığı" used={space.usedBytes} limit={space.limitBytes} format={formatBytes} />
             <div className="home__storage-links">
               {space.kind === 'FREE' && <span className="ui-muted">Ücretsiz defter · kısa videolar</span>}
+              <Link to="/stickerlar" className={`${uiButtonClass('ghost', 'sm')} home__web-link`}>Sticker kütüphanesi</Link>
               <Link to="/cop" className={`${uiButtonClass('ghost', 'sm')} home__web-link`}>Çöp kutusu</Link>
               <Link to="/profil" className={`${uiButtonClass('ghost', 'sm')} home__web-link`}>Defter ayarları</Link>
             </div>

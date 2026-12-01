@@ -1,0 +1,275 @@
+/* LS-3: sticker and ornament library. Only --ui-* tokens, so the palette follows the app. */
+
+.lib {
+  min-height: 100dvh;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+.lib__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.lib__lead {
+  margin: 0 0 1rem;
+  max-width: 60ch;
+}
+
+.lib__layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.lib__browse {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.lib__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lib .lib-chip,
+.lib .lib-chip-link {
+  min-height: var(--ui-touch);
+  flex: none;
+  text-decoration: none;
+}
+
+/* ---- collections overview */
+
+.lib__collections {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.lib-collection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.lib-collection__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.lib-collection__head h3 {
+  margin: 0;
+}
+
+.lib-collection__desc {
+  margin: 0;
+}
+
+.lib-collection__preview {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* ---- tiles */
+
+.lib-group__title {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.lib-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lib-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--ui-touch);
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.lib-tile:hover {
+  background: var(--ui-primary-soft);
+}
+
+.lib:not(.lib--calm) .lib-tile {
+  transition: background-color 160ms var(--ui-ease), transform 160ms var(--ui-ease);
+}
+
+.lib:not(.lib--calm) .lib-tile:hover {
+  transform: translateY(-2px);
+}
+
+.lib-tile__name {
+  font-size: var(--ui-text-small);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lib-tile__art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-sunk);
+  padding: 0.5rem;
+}
+
+.lib-tile__art--sm {
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-art {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.lib-art--large {
+  width: 100%;
+  max-height: 280px;
+}
+
+.lib-art--missing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  color: var(--ui-ink-muted);
+  font-size: 1.5rem;
+}
+
+/* ---- detail */
+
+.lib__side {
+  min-width: 0;
+}
+
+.lib-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lib-detail h2 {
+  margin: 0;
+}
+
+.lib-detail h2:focus-visible {
+  outline-offset: 4px;
+}
+
+.lib-detail__art {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  padding: 1.5rem;
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface-sunk);
+}
+
+.lib-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lib-detail__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.lib-detail__facts dt {
+  color: var(--ui-ink-muted);
+}
+
+.lib-detail__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lib-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--ui-touch);
+  color: var(--ui-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* phone: the detail replaces the list */
+.lib--detail .lib__browse {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .lib__collections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lib-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .lib {
+    padding-bottom: 3rem;
+  }
+
+  .lib--detail .lib__browse {
+    display: flex;
+  }
+
+  .lib__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lib--detail .lib__layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+
+  .lib--detail .lib__side {
+    position: sticky;
+    top: 5rem;
+  }
+
+  .lib__collections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lib--detail .lib__collections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lib-back {
+    display: none;
+  }
+}
