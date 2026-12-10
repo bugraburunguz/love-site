@@ -1,6 +1,7 @@
 package com.lovesite.space;
 
 import com.lovesite.ratelimit.RateLimiter;
+import com.lovesite.account.PrivacyPolicy;
 import com.lovesite.system.ApiException;
 import com.lovesite.user.AppUser;
 import com.lovesite.user.AppUserRepository;
@@ -74,7 +75,9 @@ public class SignupService {
                 if (users.findByEmailIgnoreCase(normalizedEmail).isPresent()) {
                     throw ApiException.conflict("Bu e-posta adresi kullanılamıyor");
                 }
-                AppUser created = users.saveAndFlush(new AppUser(normalizedEmail, displayName.trim(), passwordEncoder.encode(password)));
+                AppUser user = new AppUser(normalizedEmail, displayName.trim(), passwordEncoder.encode(password));
+                user.acceptPrivacy(PrivacyPolicy.VERSION); // the controller refused the request without it
+                AppUser created = users.saveAndFlush(user);
                 UUID spaceId = UUID.randomUUID();
                 jdbc.update("INSERT INTO space (id, name, storage_limit_bytes, kind) VALUES (?, ?, ?, 'FREE')",
                         spaceId, spaceProperties.initialName(), properties.freeLimit().toBytes());

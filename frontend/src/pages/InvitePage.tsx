@@ -83,7 +83,7 @@ export default function InvitePage() {
     try {
       const created = await api<User>(`/api/invites/${encodeURIComponent(token)}/accept`, {
         method: 'POST',
-        body: { displayName, email, password },
+        body: { displayName, email, password, acceptPrivacy: privacy },
       })
       setUser(created)
       navigate('/', { replace: true })

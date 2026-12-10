@@ -1,5 +1,6 @@
 package com.lovesite.space;
 
+import com.lovesite.account.PrivacyPolicy;
 import com.lovesite.auth.LoginAttemptService;
 import com.lovesite.system.ApiException;
 import com.lovesite.user.AppUser;
@@ -144,7 +145,9 @@ public class InvitationService {
                 if (users.findByEmailIgnoreCase(normalizedEmail).isPresent()) {
                     throw ApiException.conflict("Bu e-posta adresi kullanılamıyor");
                 }
-                AppUser created = users.saveAndFlush(new AppUser(normalizedEmail, displayName.trim(), passwordEncoder.encode(password)));
+                AppUser newUser = new AppUser(normalizedEmail, displayName.trim(), passwordEncoder.encode(password));
+                newUser.acceptPrivacy(PrivacyPolicy.VERSION); // the controller refused the request without it
+                AppUser created = users.saveAndFlush(newUser);
                 jdbc.update("INSERT INTO space_member (space_id, user_id, role) VALUES (?, ?, ?)", row.spaceId(), created.getId(), row.role());
                 jdbc.update("UPDATE invitation SET used_at = now(), used_by = ? WHERE id = ?", created.getId(), row.id());
                 return created;

@@ -87,6 +87,29 @@ class SignupTest {
     }
 
     @Test
+    void aMissingConsentGetsTheConsentMessage() throws Exception {
+        String email = "missing-" + tag + "@x.io";
+        MvcResult res = mvc.perform(post("/api/signup").contentType(MediaType.APPLICATION_JSON).with(csrf()).header("X-Forwarded-For", ip())
+                .content("{\"displayName\":\"Deniz\",\"email\":\"" + email + "\",\"password\":\"uzun-bir-sifre\"}")).andReturn();
+        assertThat(res.getResponse().getStatus()).isEqualTo(400);
+        assertThat(JsonPath.<String>read(res.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8), "$.errors.acceptPrivacy"))
+                .isEqualTo("Gizlilik politikasını onaylaman gerekiyor");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM app_user WHERE email = ?", Integer.class, email)).isZero();
+    }
+
+    @Test
+    void theConsentIsRecordedWithTimeAndPolicyVersion() throws Exception {
+        String email = "consent-" + tag + "@x.io";
+        java.time.Instant before = java.time.Instant.now().minusSeconds(1);
+        assertThat(signup(email, true, ip()).getResponse().getStatus()).isEqualTo(200);
+        java.sql.Timestamp at = jdbc.queryForObject("SELECT privacy_accepted_at FROM app_user WHERE email = ?", java.sql.Timestamp.class, email);
+        assertThat(at).isNotNull();
+        assertThat(at.toInstant()).isAfter(before);
+        assertThat(jdbc.queryForObject("SELECT privacy_version FROM app_user WHERE email = ?", String.class, email))
+                .isEqualTo(com.lovesite.account.PrivacyPolicy.VERSION);
+    }
+
+    @Test
     void aTakenEmailGetsTheSameAnswerAsAnInvitation() throws Exception {
         String email = "taken-" + tag + "@x.io";
         assertThat(signup(email, true, ip()).getResponse().getStatus()).isEqualTo(200);
