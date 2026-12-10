@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -33,7 +34,9 @@ public class SignupController {
             @NotBlank(message = "E-posta gerekli") @Email(message = "Geçerli bir e-posta girin")
             @Size(max = 254, message = "E-posta çok uzun") String email,
             @NotBlank(message = "Şifre gerekli") @Size(min = 10, max = 200, message = "Şifre en az 10 karakter olmalı") String password,
-            @AssertTrue(message = "Gizlilik politikasını onaylaman gerekiyor") boolean acceptPrivacy) {
+            // Boolean, not boolean: a missing field must get this message, not a generic "İstek okunamadı"
+            @NotNull(message = "Gizlilik politikasını onaylaman gerekiyor")
+            @AssertTrue(message = "Gizlilik politikasını onaylaman gerekiyor") Boolean acceptPrivacy) {
     }
 
     private final SignupService signups;

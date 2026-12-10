@@ -10,8 +10,10 @@ import com.lovesite.user.CurrentUserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -35,7 +37,10 @@ public class InviteController {
             @NotBlank(message = "Ad gerekli") @Size(max = 60, message = "Ad en fazla 60 karakter olabilir") String displayName,
             @NotBlank(message = "E-posta gerekli") @Email(message = "Geçerli bir e-posta girin")
             @Size(max = 254, message = "E-posta çok uzun") String email,
-            @NotBlank(message = "Şifre gerekli") @Size(min = 10, max = 200, message = "Şifre en az 10 karakter olmalı") String password) {
+            @NotBlank(message = "Şifre gerekli") @Size(min = 10, max = 200, message = "Şifre en az 10 karakter olmalı") String password,
+            // Boolean, not boolean: a missing field must get this message, not a generic "İstek okunamadı" (older app builds)
+            @NotNull(message = "Gizlilik politikasını onaylaman gerekiyor")
+            @AssertTrue(message = "Gizlilik politikasını onaylaman gerekiyor") Boolean acceptPrivacy) {
     }
 
     private final InvitationService invitations;

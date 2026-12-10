@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { Brand } from '../components/AuthLayout'
 import { uiButtonClass } from '../components/ui/Button'
 import '../components/ui/ui.css'
-import { getLegal, headingId } from '../legal/legal'
+import { POLICY_UPDATED, getLegal, headingId } from '../legal/legal'
 import './legal.css'
 
 /** The contact address from the server (PRIVACY_CONTACT_EMAIL); the pages still read fine without it. */
@@ -72,7 +72,7 @@ function LegalShell({ title, updated, children }: { title: string; updated: stri
   )
 }
 
-const UPDATED = '10 Kasım 2026'
+const UPDATED = POLICY_UPDATED.text
 
 export function PrivacyPage() {
   const contact = useContact()
