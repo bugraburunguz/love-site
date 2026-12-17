@@ -12,7 +12,15 @@ fails=0
 # a copy of the stack folder with a minimal .env, and stubs that log every call
 mkdir -p "$WORK/vds/scripts" "$WORK/bin" "$WORK/src" "$WORK/home"
 cp "$SRC_DIR/scripts/deploy-trigger.sh" "$WORK/vds/scripts/" 2>/dev/null
-printf 'LOVE_DOMAIN="love.test"\nFC_DOMAIN=fc.test\n' > "$WORK/vds/.env"
+printf 'LOVE_DOMAIN="love.test"\nFC_DOMAIN=fc.test\nTF_DOMAIN="tf.test, www.tf.test, tf.duckdns.test"\n' > "$WORK/vds/.env"
+# the Tunc Fitness backup before a backend deploy; FAIL_BACKUP makes it fail
+cat > "$WORK/vds/scripts/backup-tf.sh" <<EOF
+#!/bin/sh
+echo "backup-tf" >> "$WORK/calls"
+[ -n "\${FAIL_BACKUP:-}" ] && exit 1
+exit 0
+EOF
+chmod +x "$WORK/vds/scripts/backup-tf.sh"
 cat > "$WORK/bin/git" <<EOF
 #!/bin/sh
 echo "git \$*" >> "$WORK/calls"
@@ -25,7 +33,7 @@ cat > "$WORK/bin/docker" <<EOF
 echo "docker \$*" >> "$WORK/calls"
 # only the first build fails, so the rollback build succeeds
 case "\$*" in "compose build"*) [ -n "\${FAIL_BUILD:-}" ] && [ ! -e "$WORK/built" ] && { touch "$WORK/built"; exit 1; } ;; esac
-case "\$*" in *"exec -T fc-backend"*) [ -n "\${FAIL_HEALTH:-}" ] && exit 1 ;; esac
+case "\$*" in *"exec -T fc-backend"*|*"exec -T tf-backend"*) [ -n "\${FAIL_HEALTH:-}" ] && exit 1 ;; esac
 # only the first up fails (a stack config the new commit broke), so the rollback up succeeds
 case "\$*" in "compose up"*) [ -n "\${FAIL_UP:-}" ] && [ ! -e "$WORK/upped" ] && { touch "$WORK/upped"; exit 1; } ;; esac
 # a Caddyfile Caddy refuses: the reload fails and Caddy keeps the config it runs
@@ -54,7 +62,7 @@ check() { # check <name> <condition result 0/1>
 
 RELOAD="docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile"
 
-for bad in "" "rm -rf /" "love; id" "love && id" "../love" "LOVE" "fc-backend extra"; do
+for bad in "" "rm -rf /" "love; id" "love && id" "../love" "LOVE" "fc-backend extra" "tf-web extra" "tf"; do
   run "$bad"
   [ "$status" = 2 ] && [ -z "$calls" ]; check "rejects '$bad' without running anything" $?
 done
@@ -87,6 +95,38 @@ run fc-web
   && grep -q "curl .*https://fc.test/" <<< "$calls" \
   && ! grep -q "caddy reload" <<< "$calls"
 check "fc-web: builds and restarts only fc-web, checks the site, leaves Caddy alone" $?
+
+run tf-web
+[ "$status" = 0 ] \
+  && grep -qx "git -C $WORK/src/ClubSaaSystemWeb pull --ff-only" <<< "$calls" \
+  && grep -qx "docker compose build tf-web" <<< "$calls" \
+  && grep -qx "docker compose up -d --no-deps tf-web" <<< "$calls" \
+  && grep -q "curl .*https://tf.test/" <<< "$calls" \
+  && ! grep -q "backup-tf" <<< "$calls" \
+  && ! grep -q "caddy reload" <<< "$calls"
+check "tf-web: builds and restarts only tf-web, checks the first name in TF_DOMAIN, no backup, leaves Caddy alone" $?
+
+run tf-backend
+[ "$status" = 0 ] \
+  && grep -qx "git -C $WORK/src/ClubSaaSystemBackend pull --ff-only" <<< "$calls" \
+  && grep -qx "docker compose build tf-backend" <<< "$calls" \
+  && grep -qx "docker compose up -d --no-deps tf-backend" <<< "$calls" \
+  && grep -q "docker compose exec -T tf-backend wget -q -O /dev/null .*127.0.0.1:8080/actuator/health" <<< "$calls" \
+  && [ "$(grep -n 'backup-tf' <<< "$calls" | cut -d: -f1)" -lt "$(grep -n '^docker compose up' <<< "$calls" | cut -d: -f1)" ] \
+  && ! grep -q "caddy reload" <<< "$calls"
+check "tf-backend: backs up the database before restarting, checks the backend itself (wget), leaves Caddy alone" $?
+
+FAIL_BACKUP=1 run tf-backend
+[ "$status" = 1 ] \
+  && [ "$(grep -c '^docker compose up' <<< "$calls")" = 0 ] \
+  && grep -qx "git -C $WORK/src/ClubSaaSystemBackend reset --hard prev123" <<< "$calls"
+check "a failed backup restarts nothing and goes back to the previous commit (Flyway never runs unbacked)" $?
+
+FAIL_HEALTH=1 run tf-backend
+[ "$status" = 1 ] \
+  && grep -qx "git -C $WORK/src/ClubSaaSystemBackend reset --hard prev123" <<< "$calls" \
+  && [ "$(grep -c '^docker compose up -d --no-deps tf-backend' <<< "$calls")" = 2 ]
+check "tf-backend: a failed health check restarts the previous commit" $?
 
 FAIL_GIT=1 run love
 [ "$status" != 0 ] && ! grep -q "^docker" <<< "$calls"; check "a failed pull stops before any build" $?

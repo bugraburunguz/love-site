@@ -7,6 +7,9 @@
 #                                                       whole stack (compose.yml and the Caddyfile live in this repo)
 #   fc-backend   FCarrierTacticBuilderBackend (main) -> builds and restarts fc-backend only
 #   fc-web       FCarrierTacticBuilderWeb (main)     -> builds and restarts fc-web only
+#   tf-backend   ClubSaaSystemBackend (main)         -> builds tf-backend, backs up the Tunc Fitness database and media
+#                                                       (scripts/backup-tf.sh) before Flyway can run, restarts tf-backend only
+#   tf-web       ClubSaaSystemWeb (main)             -> builds and restarts tf-web only
 #
 # pull (fast-forward only) -> build -> up -> wait until healthy -> caddy reload (love only). A failed build goes back to the previous commit and
 # restarts nothing (the old image keeps running); a failed health check goes back, rebuilds and restarts the previous
@@ -23,6 +26,8 @@ LOG_DIR="$HOME/deploy-logs"
 
 # value of KEY in .env, without surrounding quotes
 env_value() { awk -v k="$1" 'index($0, k "=") == 1 { v = substr($0, length(k) + 2); gsub(/^["\047]|["\047]$/, "", v); print v; exit }' .env; }
+# first name of a comma-separated list in .env (TF_DOMAIN="a.com, www.a.com, b.org" -> a.com)
+first_name() { env_value "$1" | cut -d, -f1 | tr -d '[:space:]'; }
 
 target=${SSH_ORIGINAL_COMMAND:-}
 case "$target" in
@@ -32,8 +37,13 @@ case "$target" in
     repo=FCarrierTacticBuilderBackend; service=fc-backend; up=(up -d --no-deps fc-backend); domain=$(env_value FC_DOMAIN) ;;
   fc-web)
     repo=FCarrierTacticBuilderWeb; service=fc-web; up=(up -d --no-deps fc-web); domain=$(env_value FC_DOMAIN) ;;
+  tf-backend)
+    repo=ClubSaaSystemBackend; service=tf-backend; up=(up -d --no-deps tf-backend); domain=$(first_name TF_DOMAIN)
+    backup=scripts/backup-tf.sh ;;
+  tf-web)
+    repo=ClubSaaSystemWeb; service=tf-web; up=(up -d --no-deps tf-web); domain=$(first_name TF_DOMAIN) ;;
   *)
-    echo "unknown deploy target; allowed: love, fc-backend, fc-web" >&2
+    echo "unknown deploy target; allowed: love, fc-backend, fc-web, tf-backend, tf-web" >&2
     exit 2 ;;
 esac
 [ -n "$domain" ] || { echo ".env has no domain for $target, nothing done" >&2; exit 2; }
@@ -55,6 +65,9 @@ healthy() {
   if [ "$service" = fc-backend ]; then
     # the web container answers / by itself; only the backend's own health endpoint proves the backend is up
     docker compose exec -T fc-backend curl -sf -o /dev/null --max-time 5 http://localhost:8080/actuator/health
+  elif [ "$service" = tf-backend ]; then
+    # the tf-backend image is alpine: wget, no curl
+    docker compose exec -T tf-backend wget -q -O /dev/null -T 5 http://127.0.0.1:8080/actuator/health
   elif [ "$service" = love-web ]; then
     curl -sf -o /dev/null --max-time 5 "https://$domain/actuator/health"
   else
@@ -92,6 +105,15 @@ if ! docker compose build "$service"; then
   echo "== build failed: back to $prev, nothing was restarted" >&2
   git -C "$dir" reset --hard "$prev"
   exit 1
+fi
+# the new backend runs its Flyway migrations on start: back up first, and restart nothing if the backup fails
+if [ -n "${backup:-}" ]; then
+  echo "== backup before restart"
+  if ! "$backup"; then
+    echo "== backup failed: back to $prev, nothing was restarted" >&2
+    git -C "$dir" reset --hard "$prev"
+    exit 1
+  fi
 fi
 echo "== waiting for $service"
 if ! docker compose "${up[@]}" || ! wait_healthy; then
