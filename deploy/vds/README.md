@@ -203,12 +203,13 @@ cd /srv/src/love-site && git pull && cd ../FCarrierTacticBuilderBackend && git p
 Her repoda `.github/workflows/deploy.yml` bulunur:
 - **love-site:** `master`'a her merge'de çalışır.
 - **FC backend ve FC web:** `main`'e merge'den sonra, CI yeşil bitince çalışır.
+- **Tunc Fitness backend ve web:** aynı şekilde, `main`'e merge'den sonra CI yeşil bitince çalışır. Kurulumu "Tunc Fitness" bölümünde, "Otomatik deploy".
 
-İş sunucuya `deploy` kullanıcısıyla bağlanır ve hedefin adını söyler: `love`, `fc-backend` ya da `fc-web`. Sunucu tarafında sadece [scripts/deploy-trigger.sh](scripts/deploy-trigger.sh) çalışır. O da şunları yapar:
+İş sunucuya `deploy` kullanıcısıyla bağlanır ve hedefin adını söyler: `love`, `fc-backend`, `fc-web`, `tf-backend` ya da `tf-web`. Sunucu tarafında sadece [scripts/deploy-trigger.sh](scripts/deploy-trigger.sh) çalışır. O da şunları yapar:
 1. Repoyu çeker (`--ff-only`).
 2. O tek imajı build eder.
-3. Servisi yeniden başlatır. `love` için bütün stack uygulanır, çünkü compose.yml ve Caddyfile (`caddy/Caddyfile`) o repoda. FC için sadece kendi servisi başlar.
-4. Servis sağlıklı cevap verene kadar bekler. fc-backend kendi `/actuator/health` adresinden kontrol edilir.
+3. Servisi yeniden başlatır. `love` için bütün stack uygulanır, çünkü compose.yml ve Caddyfile (`caddy/Caddyfile`) o repoda. FC ve Tunc Fitness için sadece kendi servisi başlar. `tf-backend`'den önce `scripts/backup-tf.sh` ile veritabanı ve görseller yedeklenir (yeni sürüm açılırken Flyway migration'ları çalışır); yedek alınamazsa hiçbir şey yeniden başlatılmaz.
+4. Servis sağlıklı cevap verene kadar bekler. fc-backend ve tf-backend kendi `/actuator/health` adresinden kontrol edilir; tf-web için `TF_DOMAIN` listesindeki ilk ad denenir.
 5. `love` için Caddy'yi yeniden yükler (`caddy reload`). Bağlantılar kopmaz. `up -d` değişen Caddyfile için Caddy'yi kendiliğinden yeniden başlatmaz, bu yüzden bu adım var. Caddy yeni Caddyfile'ı reddederse eski yapılandırmayla çalışmaya devam eder; iş kırmızı biter ve logda `Caddy reload failed` yazar.
 
 Caddy, Caddyfile'ı tek dosya olarak değil, `caddy/` klasörü olarak görür. `git pull` değişen dosyayı yeni bir dosya olarak yazar. Tek dosyalık mount bu yeni dosyayı çalışan container'a hiç göstermez; reload da eski içeriği okur.
@@ -329,7 +330,10 @@ Sıra önemli: love-site'ta master'a merge otomatik deploy tetikler ve bütün y
 cd /srv/src/love-site/deploy/vds && docker compose up -d tf-backend
 ```
 
-### Güncelleme
+### Otomatik deploy
+ClubSaaSystemBackend ve ClubSaaSystemWeb'de `.github/workflows/deploy.yml`, CI yeşil bitince `tf-backend` / `tf-web` hedefini çağırır (bkz. "Otomatik deploy (GitHub Actions)"). Anahtar FC ile aynı yoldan kurulur, yalnız bu iki repoya ayrı bir anahtar (`github-actions-deploy-tf`) konur ve `authorized_keys`'e aynı `command=...,restrict` önekiyle eklenir. Elle deploy: repoda Actions → Deploy → **Run workflow**.
+
+### Elle güncelleme
 ```bash
 cd /srv/src/ClubSaaSystemBackend && git pull --ff-only && cd ../ClubSaaSystemWeb && git pull --ff-only && cd /srv/src/love-site/deploy/vds && scripts/backup-tf.sh && docker compose up -d --build --no-deps tf-backend tf-web
 ```
