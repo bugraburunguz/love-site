@@ -2,7 +2,7 @@
 
 Güncelleme kuralı: işi yapan oturum, bitirince kendi satırını günceller. Tarih YYYY-MM-DD.
 
-Görev sayacı: 24
+Görev sayacı: 25
 
 | İş | Durum | Son PR / dal | Sıradaki adım | Güncelleme |
 |---|---|---|---|---|
@@ -32,3 +32,4 @@ Görev sayacı: 24
 | LS-23 Performans: `GET /api/albums` sayı/tarih/kapak döner (raf albüm başına `listMedia` atmaz), `GET /api/albums/{id}`, frontend GET önbelleği (albümler, alan, "bugün"; dedupe + arkada tazeleme, çıkışta temizlenir), sekmeye dönüşte tek ve 30 sn'de bir yenileme, mutasyonlar yerel listeye işlenir; backend toplu yüklemede kota bir kez, admin/çöp/sayfa N+1'leri, V18 `lower(email)` + kota indeksleri, Spring sıkıştırması kapalı | merge edildi (prod'da e-posta çakışma sorgusu boş döndü); backend 266/267 (PublicUrlTest yerelde ffmpeg yok), vitest 234 | #27 | eski `media_space_idx` ayrı işte silinebilir | 2026-11-22 |
 | LS-24 Ortak VDS'e ayrı compose projeleri: Caddyfile `import sites/*.caddy` (site dosyaları git'e girmez, reload yeter, compose/.env değişmez), `caddy/sites/` klasörü, README "Başka proje eklemek" (ağ, veritabanı, HTTPS) | PR açık; yeni Caddyfile canlı Caddy'de site dosyasıyla ve dosyasız `caddy validate` ile doğrulandı, uygulanmadı | dal `ls-24-caddy-sites` | merge → otomatik deploy Caddy'yi reload eder; ardından EdTech staging site dosyası eklenir | 2026-12-01 |
 | LS-2 (tasarım yenileme; kimlik LS-2 CORS işiyle çakışıyor, dal `ls-2-memory-home`) "Hatıraların Evi" ana sayfası: `/` yeni ana sayfa (karşılama, "n yıl önce bugün", son değişen defterler, Yeni albüm), raf `/defterler`e taşındı, 4 sekme, Cozy Vanilla paleti yalnız bu sayfada; backend/API değişmedi | PR açık; vitest 249, build yeşil; e2e yerelde koşulmadı (smoke.py güncellendi) | dal `claude/ls-2-memory-home-81ffb3` | merge → deploy sonrası e2e; "Kaldığın yerden devam" için son-açılan alanı gerekir | 2026-12-01 |
+| LS-25 KVKK/GDPR teknik denetimi (rapor `docs/reports/ls-25.md`) ve veri ihlali planı taslağı `docs/veri-ihlali.md`; kod değişmedi | PR açık | dal `claude/gdpr-kvkk-compliance-audit-be82cd` | davette onayın sunucuya gitmesi + onay tarihinin kaydı (ayrı iş); Caddy erişim kaydı kararı | 2026-12-10 |
