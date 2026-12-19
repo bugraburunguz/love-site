@@ -1,0 +1,6 @@
+# Repos deployed by deploy-watch.sh (private repos: GitHub Actions does not run there). One line each:
+#   <deploy-trigger.sh target>  <folder in /srv/src>  <branch>
+# Order matters when several change at once: a backend before the web that calls it.
+# Public repos (love-site, FC) deploy through their own GitHub Actions workflow; do not list them here too.
+tf-backend  ClubSaaSystemBackend  main
+tf-web      ClubSaaSystemWeb      main

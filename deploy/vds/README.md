@@ -248,6 +248,23 @@ Sorunu düzelten bir commit merge edilince deploy kendiliğinden yeniden çalı�
 
 **love-site'ın CI'ı yok:** her merge test edilmeden deploy edilir. FC repolarında ise deploy CI yeşil bitince başlar.
 
+## 7b. Otomatik deploy, özel repolar (sunucu izler, TF-92)
+
+GitHub Actions özel repolarda faturasız çalışmaz. Bu repolar için sunucu kendisi bakar: deploy kullanıcısının cron'u 5 dakikada bir [scripts/deploy-watch.sh](scripts/deploy-watch.sh) çalıştırır. Betik [scripts/deploy-watch.list](scripts/deploy-watch.list)'teki her satır (`hedef repo dal`) için `/srv/src/<repo>`'yu `fetch` eder; `origin`'de yeni commit varsa `deploy-trigger.sh <hedef>` çalışır (7a'daki adımlar: pull, build, yedek, up, health, geri dönüş). Sunucuya dışarıdan bağlanan bir şey ve GitHub secret'ı yoktur.
+
+- **Testler deploy'dan önce koşmaz.** Merge etmeden önce testleri yerelde koş.
+- Yeni commit yoksa betik hiçbir şey yazmaz; `~/deploy-logs/watch.log` yalnız deploy'ları tutar. Deploy'un kendi logu `~/deploy-logs/<tarih>-<hedef>.log`.
+- Deploy'u başarısız olan commit her turda yeniden denenmez (`~/.deploy-watch/<hedef>.failed`); daha yeni bir commit gelince deploy yeniden çalışır. Aynı commit'i yeniden denemek için o dosyayı sil.
+- Bir tur sürerken başlayan tur hiçbir şey yapmaz.
+- **Yeni özel proje eklemek:** `deploy-trigger.sh`'e hedefini ekle (testiyle), `deploy-watch.list`'e bir satır yaz, sunucuda repoyu `/srv/src` altına klonla. Public repolar listeye konmaz; onlar 7a'daki workflow ile deploy edilir.
+
+Kurulum (bir kez, deploy kullanıcısı; sunucu bu bölümün geldiği sürümü çekmiş olmalı):
+```bash
+mkdir -p ~/deploy-logs && (crontab -l 2>/dev/null | grep -v deploy-watch.sh; echo '*/5 * * * * /srv/src/love-site/deploy/vds/scripts/deploy-watch.sh >> $HOME/deploy-logs/watch.log 2>&1') | crontab - && crontab -l | grep deploy-watch
+```
+
+Durdurmak: `crontab -l | grep -v deploy-watch.sh | crontab -`
+
 ## 8. Sonra
 
 - **Mobil uygulama:** `VITE_API_BASE` yeni love domain'i olmalı. Uygulamayı yeniden build et (`docs/reports/mobil.md`). Eski build Railway adresine bakar.
@@ -331,6 +348,7 @@ cd /srv/src/love-site/deploy/vds && docker compose up -d tf-backend
 ```
 
 ### Otomatik deploy
+Repolar özel ve GitHub Actions faturasız çalışmadığı için deploy'u sunucu kendisi yapar: bkz. "7b. Otomatik deploy, özel repolar". Aşağıdaki Actions yolu, faturalama düzelirse diye hazırdır. İkisi birlikte açıksa aynı commit iki kez build edilip yeniden başlatılabilir; Actions çalışmaya başlarsa 7b'deki cron'u durdur.
 ClubSaaSystemBackend ve ClubSaaSystemWeb'de `.github/workflows/deploy.yml`, CI yeşil bitince `tf-backend` / `tf-web` hedefini çağırır (bkz. "Otomatik deploy (GitHub Actions)"). Anahtar FC ile aynı yoldan kurulur, yalnız bu iki repoya ayrı bir anahtar (`github-actions-deploy-tf`) konur ve `authorized_keys`'e aynı `command=...,restrict` önekiyle eklenir. Elle deploy: repoda Actions → Deploy → **Run workflow**.
 
 ### Elle güncelleme
