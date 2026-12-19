@@ -63,12 +63,12 @@ class InvitationTest {
 
     String accept(String token, String email, String password, String ip) throws Exception {
         return json(post("/api/invites/" + token + "/accept").header("X-Forwarded-For", ip), null,
-                "{\"displayName\":\"Yeni\",\"email\":\"" + email + "\",\"password\":\"" + password + "\"}").getResponse().getContentAsString();
+                "{\"displayName\":\"Yeni\",\"email\":\"" + email + "\",\"password\":\"" + password + "\",\"acceptPrivacy\":true}").getResponse().getContentAsString();
     }
 
     int acceptStatus(String token, String email, String password, String ip) throws Exception {
         return json(post("/api/invites/" + token + "/accept").header("X-Forwarded-For", ip), null,
-                "{\"displayName\":\"Yeni\",\"email\":\"" + email + "\",\"password\":\"" + password + "\"}").getResponse().getStatus();
+                "{\"displayName\":\"Yeni\",\"email\":\"" + email + "\",\"password\":\"" + password + "\",\"acceptPrivacy\":true}").getResponse().getStatus();
     }
 
     String token(String path) {
@@ -104,7 +104,7 @@ class InvitationTest {
         // accepting creates the account and signs it in
         String ownerEmail = "ayse-" + tag + "@x.io";
         MvcResult accepted = json(post("/api/invites/" + ownerToken + "/accept"), null,
-                "{\"displayName\":\"Ayşe\",\"email\":\"" + ownerEmail.toUpperCase(java.util.Locale.ROOT) + "\",\"password\":\"uzun-bir-sifre\"}");
+                "{\"displayName\":\"Ayşe\",\"email\":\"" + ownerEmail.toUpperCase(java.util.Locale.ROOT) + "\",\"password\":\"uzun-bir-sifre\",\"acceptPrivacy\":true}");
         assertThat(accepted.getResponse().getStatus()).isEqualTo(200);
         assertThat(JsonPath.<String>read(accepted.getResponse().getContentAsString(), "$.role")).isEqualTo("OWNER");
         assertThat(JsonPath.<String>read(accepted.getResponse().getContentAsString(), "$.spaceName")).isEqualTo("Ayşe ve Ali");
@@ -190,7 +190,7 @@ class InvitationTest {
     void aSignedInMemberCannotAcceptAnInvitation() throws Exception {
         String token = newSpace("Zaten üye", 10);
         MvcResult res = json(post("/api/invites/" + token + "/accept"), user("a@test.io"),
-                "{\"displayName\":\"A\",\"email\":\"zzz-" + tag + "@x.io\",\"password\":\"yeterince-uzun\"}");
+                "{\"displayName\":\"A\",\"email\":\"zzz-" + tag + "@x.io\",\"password\":\"yeterince-uzun\",\"acceptPrivacy\":true}");
         assertThat(res.getResponse().getStatus()).isEqualTo(409);
         assertThat(JsonPath.<String>read(res.getResponse().getContentAsString(), "$.detail")).isEqualTo("Zaten bir alana üyesin");
         assertThat(jdbc.queryForObject("SELECT used_at IS NULL FROM invitation WHERE token_hash = ?", Boolean.class, sha256(token))).isTrue();
@@ -272,8 +272,36 @@ class InvitationTest {
     void thereIsNoPublicSignup() throws Exception {
         assertThat(json(post("/api/auth/register"), null, "{\"email\":\"x@x.io\",\"password\":\"yeterince-uzun\"}").getResponse().getStatus()).isIn(401, 404, 405);
         assertThat(json(post("/api/invites/yok/accept"), null,
-                "{\"displayName\":\"x\",\"email\":\"nobody-" + tag + "@x.io\",\"password\":\"yeterince-uzun\"}").getResponse().getStatus()).isEqualTo(404);
+                "{\"displayName\":\"x\",\"email\":\"nobody-" + tag + "@x.io\",\"password\":\"yeterince-uzun\",\"acceptPrivacy\":true}").getResponse().getStatus()).isEqualTo(404);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM app_user WHERE email = ?", Integer.class, "nobody-" + tag + "@x.io")).isZero();
+    }
+
+    @Test
+    void acceptingNeedsThePrivacyConsent() throws Exception {
+        String token = newSpace("Onaysız", 10);
+        String email = "onaysiz-" + tag + "@x.io";
+        for (String consent : new String[] {"", ",\"acceptPrivacy\":false"}) {
+            MvcResult res = json(post("/api/invites/" + token + "/accept").header("X-Forwarded-For", ip()), null,
+                    "{\"displayName\":\"Yeni\",\"email\":\"" + email + "\",\"password\":\"yeterince-uzun\"" + consent + "}");
+            assertThat(res.getResponse().getStatus()).as("consent %s", consent).isEqualTo(400);
+            assertThat(JsonPath.<String>read(res.getResponse().getContentAsString(StandardCharsets.UTF_8), "$.errors.acceptPrivacy"))
+                    .isEqualTo("Gizlilik politikasını onaylaman gerekiyor");
+        }
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM app_user WHERE email = ?", Integer.class, email)).isZero();
+        assertThat(jdbc.queryForObject("SELECT used_at IS NULL FROM invitation WHERE token_hash = ?", Boolean.class, sha256(token))).isTrue();
+    }
+
+    @Test
+    void acceptingRecordsTheConsentWithTimeAndPolicyVersion() throws Exception {
+        String token = newSpace("Onaylı", 10);
+        String email = "onayli-" + tag + "@x.io";
+        Instant before = Instant.now().minusSeconds(1);
+        assertThat(acceptStatus(token, email, "yeterince-uzun", ip())).isEqualTo(200);
+        Timestamp at = jdbc.queryForObject("SELECT privacy_accepted_at FROM app_user WHERE email = ?", Timestamp.class, email);
+        assertThat(at).isNotNull();
+        assertThat(at.toInstant()).isAfter(before);
+        assertThat(jdbc.queryForObject("SELECT privacy_version FROM app_user WHERE email = ?", String.class, email))
+                .isEqualTo(com.lovesite.account.PrivacyPolicy.VERSION);
     }
 
     // ---- admin

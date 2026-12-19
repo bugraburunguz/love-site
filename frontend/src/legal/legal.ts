@@ -16,7 +16,13 @@ export interface LegalInfo {
   contactEmail: string
 }
 
-export const getLegal = () => api<LegalInfo>('/api/legal')
+/**
+ * When the privacy policy text last changed. `iso` is also the version the backend records with each consent
+ * (PrivacyPolicy.VERSION); a test keeps the two equal, so change both together whenever the policy text changes.
+ */
+export const POLICY_UPDATED = { iso: '2026-11-10', text: '10 Kasım 2026' } as const
+
+export const getLegal =() => api<LegalInfo>('/api/legal')
 
 export const deleteAccount = (password: string) => api<void>('/api/account/delete', { method: 'POST', body: { password } })
 

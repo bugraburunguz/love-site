@@ -82,7 +82,7 @@ class LogHygieneTest {
             mvc.perform(get("/api/invites/" + token));
             String email = "kisi-" + tag + "@x.io";
             MockHttpServletResponse accepted = mvc.perform(post("/api/invites/" + token + "/accept").contentType(MediaType.APPLICATION_JSON).with(csrf())
-                    .content("{\"displayName\":\"Kisi\",\"email\":\"" + email + "\",\"password\":\"" + PASSWORD + "\"}")).andReturn().getResponse();
+                    .content("{\"displayName\":\"Kisi\",\"email\":\"" + email + "\",\"password\":\"" + PASSWORD + "\",\"acceptPrivacy\":true}")).andReturn().getResponse();
             assertThat(accepted.getStatus()).isEqualTo(200);
             String sessionValue = accepted.getCookie("SESSION").getValue();
 

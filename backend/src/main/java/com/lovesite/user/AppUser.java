@@ -33,7 +33,27 @@ public class AppUser {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
+    @Column(name = "privacy_accepted_at")
+    private Instant privacyAcceptedAt;
+
+    @Column(name = "privacy_version")
+    private String privacyVersion;
+
     protected AppUser() {
+    }
+
+    /** Records that the user agreed to the given version of the privacy policy now. */
+    public void acceptPrivacy(String version) {
+        this.privacyVersion = version;
+        this.privacyAcceptedAt = Instant.now();
+    }
+
+    public Instant getPrivacyAcceptedAt() {
+        return privacyAcceptedAt;
+    }
+
+    public String getPrivacyVersion() {
+        return privacyVersion;
     }
 
     public AppUser(String email, String displayName, String passwordHash) {
