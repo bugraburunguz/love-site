@@ -1,6 +1,6 @@
 # Deploys love-site to the VDS after every push to master (a merged PR). The key in VDS_DEPLOY_KEY can only run
-# deploy/vds/scripts/deploy-trigger.sh on the server (forced command), so the job only names the target.
-# Setup: deploy/vds/README.md, "Otomatik deploy (GitHub Actions)".
+# deploy/vds/scripts/deploy-trigger.sh of the private btech-infra repo on the server (forced command), so the job only
+# names the target. The shared VDS stack (compose, Caddy, backups, runbook) lives in btech-infra since INF-6.
 name: Deploy
 
 on:
