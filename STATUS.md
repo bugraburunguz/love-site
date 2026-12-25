@@ -2,10 +2,11 @@
 
 Güncelleme kuralı: işi yapan oturum, bitirince kendi satırını günceller. Tarih YYYY-MM-DD.
 
-Görev sayacı: 24
+Görev sayacı: 26
 
 | İş | Durum | Son PR / dal | Sıradaki adım | Güncelleme |
 |---|---|---|---|---|
+| LS-26 `/profil` cihaz içi tercihler: "Hareketi azalt" (Sistemi izle / Açık / Kapalı; `useReducedMotion` sistemle birleştirir), "Okunabilir yazı tipi" (altyazı/not yüzeylerinde el yazısı yerine düz yazı), uygulamada "Titreşim". Backend yok, `localStorage` | PR açık; testler ve build yeşil | dal `claude/ls-26-settings-86cbb3` | merge; ses özelliği yok (müzik yalnız dokununca çalar) | 2026-12-01 |
 | LS-1 VDS taşıma paketi (compose, Caddy, Garage, Postgres, taşıma betikleri, runbook `deploy/vds/README.md`) | master'a merge edildi | #1 | sunucu kurulumu (Buğra, `deploy/vds/README.md` 1–5) | 2026-11-06 |
 | LS-2 Bucket CORS kuralı Garage uyumlu (iki başlık yazımı, origin başına kural) | master'a merge edildi; 246/246 test, iki e2e yeşil | #2 | — | 2026-11-06 |
 | LS-3 VDS Postgres 18 (Railway love-site DB'si 18; dump yalnız aynı/yeni sürüme açılır) | merge edildi; sunucuda geçiş yapıldı (love 18 tablo, fcassist 61 tablo), site VDS'te canlı | #3 | eski boş `vds_pgdata` volume'ü sonra silinebilir | 2026-11-09 |

@@ -1,4 +1,5 @@
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics'
+import { readHaptics } from '../prefs/appPrefs'
 import { isNativeApp } from './platform'
 
 /**
@@ -8,7 +9,7 @@ import { isNativeApp } from './platform'
 export type HapticKind = 'light' | 'success' | 'warning'
 
 export function haptic(kind: HapticKind): void {
-  if (!isNativeApp) return
+  if (!isNativeApp || !readHaptics()) return
   const done = kind === 'light'
     ? Haptics.impact({ style: ImpactStyle.Light })
     : Haptics.notification({ type: kind === 'success' ? NotificationType.Success : NotificationType.Warning })

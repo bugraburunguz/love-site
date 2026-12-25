@@ -8,6 +8,7 @@ import DeleteAccountDialog from '../components/DeleteAccountDialog'
 import { inviteUrl } from '../components/SpacePanel'
 import { Button, Card, Chip, Meter, TextField, useToast } from '../components/ui'
 import { useCachedQuery } from '../hooks/useCachedQuery'
+import AppPrefsSection from '../prefs/AppPrefsSection'
 import { initials } from '../shelf/shelfText'
 import { readColorMode, setColorMode, type ColorMode } from '../styles/colorMode'
 import './home.css'
@@ -184,6 +185,8 @@ export default function ProfilePage() {
               ))}
             </div>
           </Card>
+
+          <AppPrefsSection />
 
           <Card>
             <h2>Hesap</h2>

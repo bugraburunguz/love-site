@@ -100,6 +100,17 @@ export default function Book({ layout, mediaById, aspects, coverColor, emptyHint
     setFlip(null)
   }
 
+  // Safety net: if the CSS animation never runs (a device that asks for no animation while the app preference says "full"),
+  // the flip would never end and the book would stay stuck.
+  useEffect(() => {
+    if (!flip) return
+    const timer = window.setTimeout(() => {
+      setCurrent(flip.dir === 'next' ? flip.from + cols : flip.from - cols)
+      setFlip(null)
+    }, 1500)
+    return () => window.clearTimeout(timer)
+  }, [flip, cols])
+
   useEffect(() => {
     if (!keyboard) return
     const onKey = (e: KeyboardEvent) => {
