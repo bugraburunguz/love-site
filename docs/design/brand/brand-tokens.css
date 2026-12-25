@@ -1,0 +1,2 @@
+:root { --brand-primary: #B76E79; --brand-accent: #C5A572; --brand-ink: #63473D; --brand-background: #F5EFE6; }
+[data-theme="dark"] { --brand-ink: #F2E7E4; --brand-background: #1C1822; }

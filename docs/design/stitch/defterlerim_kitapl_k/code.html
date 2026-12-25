@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#fffbff", "on-surface-variant": "#524345", "surface-container-highest": "#f3dfd2", "error": "#ba1a1a", "on-error-container": "#93000a", "background": "#fff8f5", "tertiary-fixed-dim": "#b9ccad", "on-primary": "#ffffff", "error-container": "#ffdad6", "surface": "#fff8f5", "primary-fixed": "#ffd9dd", "tertiary-fixed": "#d5e8c8", "on-secondary": "#ffffff", "secondary": "#705b42", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#70343e", "on-secondary-fixed": "#271906", "on-secondary-fixed-variant": "#57432c", "on-tertiary-fixed-variant": "#3b4b34", "surface-dim": "#ebd6ca", "primary": "#8a4853", "inverse-surface": "#3a2e25", "tertiary-container": "#687a5f", "on-background": "#241912", "primary-fixed-dim": "#ffb2bc", "tertiary": "#506148", "surface-tint": "#8c4b55", "surface-container": "#ffeadd", "secondary-fixed-dim": "#dec2a4", "on-secondary-container": "#766148", "inverse-on-surface": "#ffede3", "on-error": "#ffffff", "secondary-fixed": "#fbdebe", "on-surface": "#241912", "on-tertiary-fixed": "#111f0b", "surface-container-high": "#f9e4d7", "surface-container-low": "#fff1e9", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#3a0915", "outline": "#857374", "surface-bright": "#fff8f5", "surface-variant": "#f3dfd2", "secondary-container": "#fbdebe", "inverse-primary": "#ffb2bc", "on-tertiary-container": "#f8ffef", "outline-variant": "#d7c1c3", "primary-container": "#a6606b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "1.5rem", "margin": "1.25rem", "margin-mobile": "1rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-mobile": "0.75rem", "space-md": "1rem", "gutter": "1rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Libre Caslon Text"], "body-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Libre Caslon Text"], "headline-sm": ["Libre Caslon Text"], "display": ["Libre Caslon Text"], "label-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }], "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "400" }], "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(73,60,51,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Hatıra Defterim Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCYU9srsgoLIvYUPR824XhglMqhBfP96RoCT6EmCIc3LuwSLYuVm322GFjNclwpKGK3LHDJKLezoD_p_MZVMgX_fxA4lNA5kAUAbPf_egIw5yNNOuq0Ba58lbGyJtAj_Qjc9r605M7Bsg0Ek8_kPsvw_JjvZH529icHGpoXVjeEZpQ4Y1nZxt1mK7fx7D-CyD1PEQd6uxMVFXR7DKfhCQKbhx3EfuYL4_N2zq8HvcogAA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">Hatıra Defterim</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase opacity-80 mt-0.5">Defterler</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Arama veya Bildirimler" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">favorite</span></button><button aria-label="Profil" class="w-11 h-11 flex items-center justify-center rounded-full p-1 hover:bg-surface-container transition-colors"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_6px_rgba(73,60,51,0.12)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDguuIdCB0B3lXBI_qPZ8ekiimMm5rUnS7LCpeImR4nWTI8e6n6xWMyfgMqRIAQ6eHGokX3eOq7aPmStmmJp1H2R_bxcHSJmY55ZbFzkct0fgxbSVrLeO4UfjIykm2JetOMx_MVSRs6zCUV0gLNCyQZbVFYRzgmaq5wNi6p5-QZmNmgxJvdiREfdprqB0B5JTkdBjbzwqNIh1Ojj9wBOUs4yFRdQ_fz0D1zVzfFl80H"/></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface px-margin-mobile"><div class="flex flex-col w-full pb-8">
+<!-- Kitaplık Üst Bölümü & Arama -->
+<section class="flex flex-col gap-space-sm mb-space-md">
+<div class="flex items-baseline justify-between px-space-xs">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Defterlerim</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dokunduğunuzda anıların kokusunu fısıldayan raflar.</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container p-1 rounded-full shadow-sm">
+<button aria-label="Izgara Görünümü" class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-lowest text-primary shadow-xs transition-all" id="btnGrid">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button aria-label="Liste Görünümü" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all" id="btnList">
+<span class="material-symbols-outlined text-[18px]">view_agenda</span>
+</button>
+</div>
+</div>
+<!-- Arama Kutusu (Debossed Paper Well) -->
+<div class="relative w-full">
+<div class="flex items-center gap-space-sm bg-surface-container-high px-space-md py-2.5 rounded-xl shadow-[inset_0_1px_3px_rgba(73,60,51,0.06)]">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="bg-transparent border-none outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline w-full p-0" placeholder="Defterlerde, sayfalarda veya tarihlerde ara..." type="text"/>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">history_edu</span>
+</div>
+</div>
+<!-- Filtre & Sıralama Çipleri (Linen / Deckle Tag Pills) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-margin-mobile px-margin-mobile">
+<button class="filter-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-[0_2px_8px_rgba(138,72,83,0.25)] transition-all">
+        Tümü (4)
+      </button>
+<button class="filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high transition-all">
+        Ortak Defterler
+      </button>
+<button class="filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high transition-all">
+        Kişisel Günlükler
+      </button>
+<button class="filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high transition-all">
+        Son Düzenlenen
+      </button>
+</div>
+</section>
+<!-- Sanal Kitaplık Ahşap Raf Dokusu & Defter Izgarası -->
+<div class="relative">
+<!-- 2 Kolonlu Zengin Defter Izgarası -->
+<div class="grid grid-cols-2 gap-space-md items-start" id="booksGrid">
+<!-- 1. Romantik Kadife Defter -->
+<article class="group relative flex flex-col cursor-pointer transition-transform duration-300 active:scale-[0.98]">
+<!-- Defter Cildi -->
+<div class="relative w-full aspect-[1/1.38] rounded-r-xl rounded-l-sm bg-gradient-to-r from-surface-dim via-primary-container to-primary shadow-[0_12px_24px_-4px_rgba(73,60,51,0.2),-4px_0_12px_rgba(73,60,51,0.1)] p-3 flex flex-col justify-between overflow-hidden">
+<!-- Sol Deri Cilt Omurgası & Dikiş Efekti -->
+<div class="absolute left-0 top-0 bottom-0 w-3 bg-primary-fixed-variant/40 flex flex-col justify-around items-center py-2 shadow-inner">
+<span class="w-0.5 h-3 bg-secondary-fixed/50 rounded-full"></span>
+<span class="w-0.5 h-3 bg-secondary-fixed/50 rounded-full"></span>
+<span class="w-0.5 h-3 bg-secondary-fixed/50 rounded-full"></span>
+<span class="w-0.5 h-3 bg-secondary-fixed/50 rounded-full"></span>
+</div>
+<!-- Saten Ayraç Kurdelesi (Bookmark Ribbon) -->
+<div class="absolute right-4 -top-1 w-3.5 h-12 bg-secondary-container shadow-md flex items-end justify-center pb-0.5 transform -rotate-1">
+<div class="w-2 h-2 border-b-2 border-r-2 border-secondary transform rotate-45 mb-1 opacity-70"></div>
+</div>
+<!-- Üst Rozet & Yaldız Çerçeve -->
+<div class="pl-2 pt-1 flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs font-label-sm text-[10px] text-primary font-semibold shadow-xs">
+              Ortak
+            </span>
+<span class="material-symbols-outlined text-secondary-fixed text-[16px] drop-shadow-sm">auto_awesome</span>
+</div>
+<!-- Kadife / Yaldız Etiket Alanı -->
+<div class="my-auto pl-2 pr-1 text-center">
+<div class="py-2.5 px-1 rounded bg-on-primary/10 backdrop-blur-xs shadow-[inset_0_0_8px_rgba(251,222,190,0.2)]">
+<span class="font-headline-sm text-headline-sm text-secondary-fixed block tracking-wide leading-tight drop-shadow-xs">Bizim Hikâyemiz</span>
+<span class="font-label-sm text-[10px] text-primary-fixed uppercase tracking-widest mt-1 block opacity-90">Cilt I • 2021-2024</span>
+</div>
+</div>
+<!-- Alt Bilgi / Sayfa Kabartması -->
+<div class="pl-2 flex items-center justify-between text-secondary-fixed font-label-sm text-label-sm">
+<span class="flex items-center gap-1 opacity-90">
+<span class="material-symbols-outlined text-[13px]">menu_book</span>
+              42 sayfa
+            </span>
+<span class="w-2 h-2 rounded-full bg-secondary-fixed shadow-[0_0_6px_rgba(251,222,190,0.8)]"></span>
+</div>
+</div>
+<!-- Defter Alt Etiketi -->
+<div class="mt-2.5 px-1">
+<p class="font-title-md text-body-md text-on-surface font-semibold truncate">Bizim Hikâyemiz</p>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>Dün, 22:40</span>
+<span class="flex items-center text-primary"><span class="material-symbols-outlined text-[12px] mr-0.5">favorite</span>2</span>
+</div>
+</div>
+</article>
+<!-- 2. Seyahat Defteri (Kraft & Deri Sırt) -->
+<article class="group relative flex flex-col cursor-pointer transition-transform duration-300 active:scale-[0.98]">
+<!-- Defter Cildi -->
+<div class="relative w-full aspect-[1/1.38] rounded-r-xl rounded-l-sm bg-gradient-to-r from-secondary to-secondary-container shadow-[0_12px_24px_-4px_rgba(73,60,51,0.2),-4px_0_12px_rgba(73,60,51,0.1)] p-3 flex flex-col justify-between overflow-hidden">
+<!-- Sol Deri Cilt Omurgası & Dikiş -->
+<div class="absolute left-0 top-0 bottom-0 w-3.5 bg-on-secondary-fixed-variant flex flex-col justify-around items-center py-2 shadow-inner">
+<span class="w-0.5 h-2 bg-secondary-fixed-dim rounded-full"></span>
+<span class="w-0.5 h-2 bg-secondary-fixed-dim rounded-full"></span>
+<span class="w-0.5 h-2 bg-secondary-fixed-dim rounded-full"></span>
+<span class="w-0.5 h-2 bg-secondary-fixed-dim rounded-full"></span>
+</div>
+<!-- Seyahat Pulu & Posta Damgası Simülasyonu -->
+<div class="absolute right-2 top-2 transform rotate-6">
+<div class="w-8 h-9 bg-surface-container-lowest p-0.5 rounded-sm shadow-sm flex flex-col items-center justify-between">
+<span class="material-symbols-outlined text-primary text-[14px]">flight_takeoff</span>
+<span class="font-label-sm text-[8px] text-on-surface-variant">AIR MAIL</span>
+</div>
+<!-- Daire Damga -->
+<div class="absolute -left-2 -bottom-2 w-7 h-7 rounded-full bg-transparent flex items-center justify-center text-[7px] text-secondary font-bold opacity-60">
+<span class="material-symbols-outlined text-[14px]">explore</span>
+</div>
+</div>
+<!-- Üst Rozet -->
+<div class="pl-2 pt-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs font-label-sm text-[10px] text-secondary font-semibold shadow-xs">
+              Ortak
+            </span>
+</div>
+<!-- Kraft Gövde & Başlık -->
+<div class="my-auto pl-2 pr-1 text-center">
+<div class="py-2 px-1 rounded bg-secondary-container/40 shadow-[inset_0_1px_4px_rgba(39,25,6,0.1)]">
+<span class="font-headline-sm text-headline-sm text-on-secondary-fixed block tracking-tight leading-tight">Ege Rotası &amp; İtalya</span>
+<span class="font-label-sm text-[10px] text-on-secondary-container uppercase tracking-wider mt-1 block">Yaz Kaçamakları</span>
+</div>
+</div>
+<!-- Alt Bilgi -->
+<div class="pl-2 flex items-center justify-between text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">pin_drop</span>
+              28 sayfa
+            </span>
+<span class="material-symbols-outlined text-[14px] text-secondary">photo_camera</span>
+</div>
+</div>
+<!-- Defter Alt Etiketi -->
+<div class="mt-2.5 px-1">
+<p class="font-title-md text-body-md text-on-surface font-semibold truncate">Ege Rotası &amp; İtalya</p>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>12 May, 14:15</span>
+<span class="flex items-center text-secondary"><span class="material-symbols-outlined text-[12px] mr-0.5">map</span>8 rota</span>
+</div>
+</div>
+</article>
+<!-- 3. Kişisel Günlük (Sıcak Keten Kapak & Sırdaş) -->
+<article class="group relative flex flex-col cursor-pointer transition-transform duration-300 active:scale-[0.98]">
+<!-- Defter Cildi -->
+<div class="relative w-full aspect-[1/1.38] rounded-r-xl rounded-l-sm bg-gradient-to-r from-surface-variant via-surface-container-high to-surface-container shadow-[0_12px_24px_-4px_rgba(73,60,51,0.2),-4px_0_12px_rgba(73,60,51,0.1)] p-3 flex flex-col justify-between overflow-hidden">
+<!-- Keten Dikiş Omurgası -->
+<div class="absolute left-0 top-0 bottom-0 w-3 bg-outline-variant/60 flex flex-col justify-around items-center py-2">
+<span class="w-0.5 h-3 bg-surface-container-lowest/80 rounded-full"></span>
+<span class="w-0.5 h-3 bg-surface-container-lowest/80 rounded-full"></span>
+<span class="w-0.5 h-3 bg-surface-container-lowest/80 rounded-full"></span>
+<span class="w-0.5 h-3 bg-surface-container-lowest/80 rounded-full"></span>
+</div>
+<!-- Kilit / Mahremiyet Simgesi -->
+<div class="absolute right-3 top-3 w-5 h-5 rounded-full bg-surface-container-lowest flex items-center justify-center text-outline shadow-xs">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+</div>
+<!-- Üst Rozet -->
+<div class="pl-2 pt-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs font-label-sm text-[10px] text-tertiary font-semibold shadow-xs">
+              Sadece Sen
+            </span>
+</div>
+<!-- Keten Tipografi Alanı -->
+<div class="my-auto pl-2 pr-1 text-center">
+<div class="py-2.5 px-1 rounded bg-surface-container-lowest/40 shadow-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface block tracking-tight leading-tight">İçsel Notlar &amp; Düşünceler</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 block">Özel Hatırat</span>
+</div>
+</div>
+<!-- Alt Bilgi -->
+<div class="pl-2 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">draw</span>
+              15 sayfa
+            </span>
+<span class="material-symbols-outlined text-[14px] text-tertiary">spa</span>
+</div>
+</div>
+<!-- Defter Alt Etiketi -->
+<div class="mt-2.5 px-1">
+<p class="font-title-md text-body-md text-on-surface font-semibold truncate">İçsel Notlar &amp; Düşünceler</p>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>3 May, 09:20</span>
+<span class="flex items-center text-tertiary"><span class="material-symbols-outlined text-[12px] mr-0.5">lock</span>Gizli</span>
+</div>
+</div>
+</article>
+<!-- 4. Arkadaşlar & Kutlamalar (Pastel Neşeli & Sticker Kapak) -->
+<article class="group relative flex flex-col cursor-pointer transition-transform duration-300 active:scale-[0.98]">
+<!-- Defter Cildi -->
+<div class="relative w-full aspect-[1/1.38] rounded-r-xl rounded-l-sm bg-gradient-to-r from-tertiary-container via-tertiary-fixed to-tertiary-fixed-dim shadow-[0_12px_24px_-4px_rgba(73,60,51,0.2),-4px_0_12px_rgba(73,60,51,0.1)] p-3 flex flex-col justify-between overflow-hidden">
+<!-- Sol Omurga -->
+<div class="absolute left-0 top-0 bottom-0 w-3 bg-tertiary flex flex-col justify-around items-center py-2 shadow-inner">
+<span class="w-0.5 h-3 bg-tertiary-fixed rounded-full"></span>
+<span class="w-0.5 h-3 bg-tertiary-fixed rounded-full"></span>
+<span class="w-0.5 h-3 bg-tertiary-fixed rounded-full"></span>
+<span class="w-0.5 h-3 bg-tertiary-fixed rounded-full"></span>
+</div>
+<!-- Neşeli Sticker / Pul Rozetleri -->
+<div class="absolute right-2 top-3 transform rotate-12">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[16px]">celebration</span>
+</div>
+</div>
+<div class="absolute left-5 bottom-8 transform -rotate-12">
+<div class="px-1.5 py-0.5 rounded-sm bg-surface-container-lowest text-primary font-label-sm text-[9px] shadow-xs">
+              Kahkaha ★
+            </div>
+</div>
+<!-- Üst Rozet -->
+<div class="pl-2 pt-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs font-label-sm text-[10px] text-tertiary font-semibold shadow-xs">
+              Grup (5)
+            </span>
+</div>
+<!-- Başlık Alanı -->
+<div class="my-auto pl-2 pr-1 text-center">
+<div class="py-2.5 px-1 rounded bg-surface-container-lowest/50 shadow-xs">
+<span class="font-headline-sm text-headline-sm text-on-tertiary-fixed block tracking-tight leading-tight">Dostlar Meclisi</span>
+<span class="font-label-sm text-[10px] text-on-tertiary-fixed-variant uppercase tracking-wider mt-1 block">Buluşmalar &amp; Doğum Günleri</span>
+</div>
+</div>
+<!-- Alt Bilgi -->
+<div class="pl-2 flex items-center justify-between text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">photo_library</span>
+              19 sayfa
+            </span>
+<span class="material-symbols-outlined text-[14px] text-tertiary">mood</span>
+</div>
+</div>
+<!-- Defter Alt Etiketi -->
+<div class="mt-2.5 px-1">
+<p class="font-title-md text-body-md text-on-surface font-semibold truncate">Dostlar Meclisi</p>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>28 Nis, 18:00</span>
+<span class="flex items-center text-on-tertiary-fixed-variant"><span class="material-symbols-outlined text-[12px] mr-0.5">group</span>5 kişi</span>
+</div>
+</div>
+</article>
+</div>
+<!-- Sanal Ahşap Raf Zemin Çizgisi (Shelf Illusion) -->
+<div class="w-full h-3 bg-surface-container-high rounded-full mt-4 shadow-[0_3px_8px_rgba(73,60,51,0.08)] flex items-center justify-center">
+<div class="w-11/12 h-0.5 bg-outline-variant/30 rounded-full"></div>
+</div>
+</div>
+<!-- "Yeni Defter Başlat" Kâğıt Kart Butonu (Dikiş Dokulu & Davetkar) -->
+<section class="mt-space-lg">
+<button class="w-full group text-left relative overflow-hidden bg-surface-container-low hover:bg-surface-container transition-all p-space-md rounded-2xl shadow-[0_4px_16px_rgba(73,60,51,0.05)] active:scale-[0.99] flex items-center justify-between">
+<!-- Arka Plan İnce Dikiş Çizgisi (Temsili Kesikli Görsel) -->
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px]">book_2</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface block">Yeni Bir Defter Aç</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Özel kapak, cilt kumaşı ve yazı tipi seçin</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+</button>
+</section>
+<!-- Samimi Bilgi / Mahremiyet Fısıltısı Notu -->
+<aside class="mt-space-md p-space-md rounded-2xl bg-surface-container-lowest shadow-[0_2px_10px_rgba(73,60,51,0.03)] flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5 flex-shrink-0">shield_with_heart</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-semibold">Mahremiyet Sözü:</strong> Defterleriniz yalnızca sizin ve izin verdiğiniz ortak yazarın gözlerine açıktır. Sayfalarınız uçtan uca şifrelenmiş bir hatıra kasasında dinlenir.
+      </p>
+</div>
+</aside>
+</div>
+<script>
+  // Izgara ve Liste Görünüm Değişimi Mikro-Etkileşimi
+  const btnGrid = document.getElementById('btnGrid');
+  const btnList = document.getElementById('btnList');
+  const booksGrid = document.getElementById('booksGrid');
+
+  if (btnGrid && btnList && booksGrid) {
+    btnGrid.addEventListener('click', () => {
+      btnGrid.className = 'w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-lowest text-primary shadow-xs transition-all';
+      btnList.className = 'w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all';
+      booksGrid.className = 'grid grid-cols-2 gap-space-md items-start';
+    });
+
+    btnList.addEventListener('click', () => {
+      btnList.className = 'w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-lowest text-primary shadow-xs transition-all';
+      btnGrid.className = 'w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all';
+      booksGrid.className = 'flex flex-col gap-space-md';
+    });
+  }
+
+  // Filtre Çipleri Seçim Efekti
+  const filterChips = document.querySelectorAll('.filter-chip');
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => {
+        c.className = 'filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high transition-all';
+      });
+      chip.className = 'filter-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-[0_2px_8px_rgba(138,72,83,0.25)] transition-all';
+    });
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(73,60,51,0.06)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="ana-sayfa" href="#"><span class="material-symbols-outlined text-[24px]">cottage</span><span class="font-label-sm text-label-sm mt-0.5">Ana Sayfa</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] transition-colors text-primary font-semibold" data-path="defterler" href="#"><span class="material-symbols-outlined text-[24px]">auto_stories</span><span class="font-label-sm text-label-sm mt-0.5">Defterler</span></a><div class="relative flex items-center justify-center -top-4"><a aria-label="Yeni Hatıra Ekle" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_4px_14px_rgba(138,72,83,0.35)] hover:bg-primary-container active:scale-95 transition-all" data-path="yeni-ani-ekle" href="#"><span class="material-symbols-outlined text-[28px]">add</span></a></div><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="takvim" href="#"><span class="material-symbols-outlined text-[24px]">calendar_today</span><span class="font-label-sm text-label-sm mt-0.5">Takvim</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="profil" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm mt-0.5">Profil</span></a></div></nav></body></html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#fffbff", "on-surface-variant": "#524345", "surface-container-highest": "#f3dfd2", "error": "#ba1a1a", "on-error-container": "#93000a", "background": "#fff8f5", "tertiary-fixed-dim": "#b9ccad", "on-primary": "#ffffff", "error-container": "#ffdad6", "surface": "#fff8f5", "primary-fixed": "#ffd9dd", "tertiary-fixed": "#d5e8c8", "on-secondary": "#ffffff", "secondary": "#705b42", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#70343e", "on-secondary-fixed": "#271906", "on-secondary-fixed-variant": "#57432c", "on-tertiary-fixed-variant": "#3b4b34", "surface-dim": "#ebd6ca", "primary": "#8a4853", "inverse-surface": "#3a2e25", "tertiary-container": "#687a5f", "on-background": "#241912", "primary-fixed-dim": "#ffb2bc", "tertiary": "#506148", "surface-tint": "#8c4b55", "surface-container": "#ffeadd", "secondary-fixed-dim": "#dec2a4", "on-secondary-container": "#766148", "inverse-on-surface": "#ffede3", "on-error": "#ffffff", "secondary-fixed": "#fbdebe", "on-surface": "#241912", "on-tertiary-fixed": "#111f0b", "surface-container-high": "#f9e4d7", "surface-container-low": "#fff1e9", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#3a0915", "outline": "#857374", "surface-bright": "#fff8f5", "surface-variant": "#f3dfd2", "secondary-container": "#fbdebe", "inverse-primary": "#ffb2bc", "on-tertiary-container": "#f8ffef", "outline-variant": "#d7c1c3", "primary-container": "#a6606b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "1.5rem", "margin": "1.25rem", "margin-mobile": "1rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-mobile": "0.75rem", "space-md": "1rem", "gutter": "1rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Libre Caslon Text"], "body-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Libre Caslon Text"], "headline-sm": ["Libre Caslon Text"], "display": ["Libre Caslon Text"], "label-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }], "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "400" }], "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(73,60,51,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Geri Dön" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full hover:bg-surface-container active:scale-95 transition-all text-on-surface" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><img alt="Hatıra Defterim Logo" class="h-7 w-auto object-contain ml-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCYU9srsgoLIvYUPR824XhglMqhBfP96RoCT6EmCIc3LuwSLYuVm322GFjNclwpKGK3LHDJKLezoD_p_MZVMgX_fxA4lNA5kAUAbPf_egIw5yNNOuq0Ba58lbGyJtAj_Qjc9r605M7Bsg0Ek8_kPsvw_JjvZH529icHGpoXVjeEZpQ4Y1nZxt1mK7fx7D-CyD1PEQd6uxMVFXR7DKfhCQKbhx3EfuYL4_N2zq8HvcogAA"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-1">Yeni Defter Oluştur</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Kapat veya İptal" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container active:scale-95 transition-all text-on-surface-variant" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">close</span></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface px-margin-mobile"><div class="flex flex-col w-full pb-12 space-y-8 select-none">
+<!-- 1. Header & Philosophy Section -->
+<section class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm overflow-hidden">
+<!-- Subtle warm glow overlay -->
+<div class="absolute -right-12 -top-12 w-40 h-40 bg-primary-fixed/40 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-secondary">Tasarım Şartnamesi v2.4</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Görsel Tasarım Kılavuzu &amp; Stil Rehberi</h2>
+<p class="font-body-md text-body-md text-on-surface-variant italic pt-1">
+        “Dijital Hafıza Atölyesi — Uygulama dijital, hatıralar fiziksel.”
+      </p>
+<div class="pt-2 flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">390px Mobil Esaslı</span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed font-label-sm text-label-sm text-on-tertiary-fixed">Doğal Kağıt Dokusu</span>
+</div>
+</div>
+</section>
+<!-- 2. Color Palettes Section -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">1. Renk Paletleri</h3>
+<span class="font-label-sm text-label-sm text-outline">Semantic &amp; Theme Tokens</span>
+</div>
+<!-- Primary Palette (Cozy Vanilla / Light) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<h4 class="font-title-md text-title-md text-on-surface">Cozy Vanilla (Açık Tema)</h4>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Ana Dokular</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Swatch 1 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#A47764] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Sıcak Terakota</span>
+<span class="font-label-sm text-label-sm text-outline">#A47764 · Primary</span>
+</div>
+</div>
+<!-- Swatch 2 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#8C6252] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Koyu Terakota</span>
+<span class="font-label-sm text-label-sm text-outline">#8C6252 · Hover</span>
+</div>
+</div>
+<!-- Swatch 3 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#B76E79] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Gül Kurusu</span>
+<span class="font-label-sm text-label-sm text-outline">#B76E79 · Romantik</span>
+</div>
+</div>
+<!-- Swatch 4 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#829478] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Adaçayı Yeşili</span>
+<span class="font-label-sm text-label-sm text-outline">#829478 · Doğal</span>
+</div>
+</div>
+<!-- Swatch 5 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#C5A572] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Varak Altın</span>
+<span class="font-label-sm text-label-sm text-outline">#C5A572 · Mühür</span>
+</div>
+</div>
+<!-- Swatch 6 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#C9AE91] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Kumtaşı / Keten</span>
+<span class="font-label-sm text-label-sm text-outline">#C9AE91 · İkincil</span>
+</div>
+</div>
+<!-- Swatch 7 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#F5EFE6] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Vanilla Canvas</span>
+<span class="font-label-sm text-label-sm text-outline">#F5EFE6 · Arka Plan</span>
+</div>
+</div>
+<!-- Swatch 8 -->
+<div class="flex items-center p-2 rounded-lg bg-surface-container-low gap-2.5">
+<div class="w-9 h-9 rounded-md bg-[#4B3733] shadow-sm shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Mürekkep Kahve</span>
+<span class="font-label-sm text-label-sm text-outline">#4B3733 · Metin</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Semantic Alerts Palette -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<h4 class="font-title-md text-title-md text-on-surface">Semantik Durum Renkleri</h4>
+<div class="grid grid-cols-4 gap-space-xs text-center">
+<div class="flex flex-col items-center p-2 rounded-lg bg-[#527A5B]/10">
+<div class="w-6 h-6 rounded-full bg-[#527A5B] shadow-sm mb-1.5"></div>
+<span class="font-label-sm text-label-sm font-semibold text-[#527A5B]">Başarılı</span>
+<span class="font-body-sm text-[10px] text-outline">#527A5B</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-lg bg-[#A8752B]/10">
+<div class="w-6 h-6 rounded-full bg-[#A8752B] shadow-sm mb-1.5"></div>
+<span class="font-label-sm text-label-sm font-semibold text-[#A8752B]">Uyarı</span>
+<span class="font-body-sm text-[10px] text-outline">#A8752B</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-lg bg-[#B94A48]/10">
+<div class="w-6 h-6 rounded-full bg-[#B94A48] shadow-sm mb-1.5"></div>
+<span class="font-label-sm text-label-sm font-semibold text-[#B94A48]">Hata</span>
+<span class="font-body-sm text-[10px] text-outline">#B94A48</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-lg bg-[#547A9A]/10">
+<div class="w-6 h-6 rounded-full bg-[#547A9A] shadow-sm mb-1.5"></div>
+<span class="font-label-sm text-label-sm font-semibold text-[#547A9A]">Bilgi</span>
+<span class="font-body-sm text-[10px] text-outline">#547A9A</span>
+</div>
+</div>
+</div>
+<!-- Dark Theme Preview: Midnight Letters -->
+<div class="bg-[#1C1822] text-[#F2E7E4] rounded-xl p-space-md shadow-md space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#D6A0A8]"></span>
+<h4 class="font-title-md text-title-md text-[#F2E7E4]">Midnight Letters (Gece Teması)</h4>
+</div>
+<span class="font-label-sm text-label-sm text-[#A69AC4]">Önizleme</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#F2E7E4]/70">
+        Gece hatıra yazımı için dinlendirici, mum ışığı atmosferinde derin mor-kahve zemin.
+      </p>
+<div class="flex items-center justify-between gap-2 pt-1">
+<div class="flex-1 p-2 rounded-lg bg-[#2D2633] text-center">
+<div class="w-4 h-4 mx-auto rounded-full bg-[#1C1822] shadow-inner mb-1"></div>
+<span class="font-label-sm text-[10px] text-[#F2E7E4]/80 block">#1C1822</span>
+<span class="font-label-sm text-[9px] text-[#A69AC4]">Zemin</span>
+</div>
+<div class="flex-1 p-2 rounded-lg bg-[#2D2633] text-center">
+<div class="w-4 h-4 mx-auto rounded-full bg-[#2D2633] shadow-sm mb-1"></div>
+<span class="font-label-sm text-[10px] text-[#F2E7E4]/80 block">#2D2633</span>
+<span class="font-label-sm text-[9px] text-[#A69AC4]">Kart</span>
+</div>
+<div class="flex-1 p-2 rounded-lg bg-[#2D2633] text-center">
+<div class="w-4 h-4 mx-auto rounded-full bg-[#D6A0A8] shadow-sm mb-1"></div>
+<span class="font-label-sm text-[10px] text-[#F2E7E4]/80 block">#D6A0A8</span>
+<span class="font-label-sm text-[9px] text-[#A69AC4]">Vurgu</span>
+</div>
+<div class="flex-1 p-2 rounded-lg bg-[#2D2633] text-center">
+<div class="w-4 h-4 mx-auto rounded-full bg-[#C8AA76] shadow-sm mb-1"></div>
+<span class="font-label-sm text-[10px] text-[#F2E7E4]/80 block">#C8AA76</span>
+<span class="font-label-sm text-[9px] text-[#A69AC4]">Altın</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Typography System Specimens -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">2. Tipografi Sistemi</h3>
+<span class="font-label-sm text-label-sm text-outline">Serif &amp; Modern Sans</span>
+</div>
+<!-- Serif Brand Specimens -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-md">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Libre Caslon / Serif Başlıklar</span>
+<span class="font-label-sm text-label-sm text-outline">Display 40px</span>
+</div>
+<div class="font-display text-display text-on-surface leading-tight">
+          Hayat geçer, hatıralar kalır.
+        </div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Bölüm &amp; Defter Başlığı (H1)</span>
+<span class="font-label-sm text-label-sm text-outline">Headline-LG 30px</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface">
+          Sevdiğinle paylaştığın sayfalar
+        </div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Alt Başlık (H2)</span>
+<span class="font-label-sm text-label-sm text-outline">Headline-SM 20px</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface-variant">
+          Zamanı durduran samimi, dokunaklı anlar
+        </div>
+</div>
+</div>
+<!-- Sans-Serif UI System -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Arayüz Metinleri (Plus Jakarta Sans)</span>
+<span class="font-label-sm text-label-sm text-tertiary">Türkçe Karakter Tam</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong class="font-semibold">Body LG:</strong> Birlikte geçirilen her gün, geleceğe bırakılmış bir el yazması nottur. (ç, ğ, ı, ö, ş, ü, İ)
+      </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<strong class="font-semibold">Body MD:</strong> Fotoğraflara iliştirilen kısa anektodlar, unutulan kokuları ve sesleri yeniden canlandırır.
+      </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-lg text-label-lg text-primary">Label LG (Buton Metni - 13px/18px)</span>
+<span class="font-body-sm text-body-sm text-outline">Caption / Body SM (12px)</span>
+</div>
+</div>
+<!-- Handwritten Accent Note (Caveat style simulation) -->
+<div class="relative bg-[#FFF9EE] rounded-xl p-space-md shadow-sm overflow-hidden">
+<!-- Tape accent on note -->
+<div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-[#DED2C3]/70 rotate-[-1deg] shadow-xs"></div>
+<div class="flex items-center justify-between pb-2 pt-1">
+<span class="font-label-sm text-label-sm text-[#8C6252] uppercase tracking-wider">El Yazısı Vurgusu (Handwritten Note)</span>
+<span class="font-label-sm text-label-sm text-outline">24px Serbest Not</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-[#493C33] italic leading-relaxed">
+        “14 Temmuz akşamı esen tatlı imbat rüzgârı... Kahkahalarımız ahşap masada yankılanırken bu anı hiç unutmayalım demiştik.”
+      </p>
+<div class="flex justify-end pt-2">
+<span class="font-label-sm text-label-sm text-[#8C6252]">— Bozcaada İskelesi, 2024</span>
+</div>
+</div>
+</section>
+<!-- 4. Component UI Library Specimens -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">3. Arayüz Bileşenleri</h3>
+<span class="font-label-sm text-label-sm text-outline">Tokens &amp; States</span>
+</div>
+<!-- Buttons specimen -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<h4 class="font-title-md text-title-md text-on-surface">Buton Varyasyonları</h4>
+<div class="flex flex-col space-y-2.5">
+<!-- Primary Action -->
+<button class="w-full h-11 px-space-md bg-primary text-on-primary rounded-xl font-label-lg text-label-lg shadow-[0_3px_10px_rgba(138,72,83,0.28)] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+          Hatıra Ekle (Primary Foil)
+        </button>
+<!-- Secondary Action -->
+<button class="w-full h-11 px-space-md bg-secondary-container text-on-secondary-container rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+          Sayfayı Çevir (Secondary Linen)
+        </button>
+<div class="grid grid-cols-2 gap-2">
+<!-- Ghost/Text Action -->
+<button class="h-11 px-3 bg-surface-container text-on-surface-variant rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-1 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+            Vazgeç
+          </button>
+<!-- Danger Action -->
+<button class="h-11 px-3 bg-error-container text-on-error-container rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-1 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+            Hatırayı Sil
+          </button>
+</div>
+</div>
+</div>
+<!-- Form Fields Specimen -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<h4 class="font-title-md text-title-md text-on-surface">Form Elemanları</h4>
+<!-- Normal text input -->
+<div class="flex flex-col space-y-1">
+<label class="font-label-sm text-label-sm text-secondary font-medium flex items-center justify-between">
+<span>Defter Başlığı</span>
+<span class="text-outline">Zorunlu</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">edit_note</span>
+<input class="w-full h-11 pl-10 pr-3 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(138,72,83,0.35)] outline-none transition-all" type="text" value="Birlikte İlkbahar &amp; Sonbahar"/>
+</div>
+</div>
+<!-- Password input with toggle -->
+<div class="flex flex-col space-y-1 pt-1">
+<label class="font-label-sm text-label-sm text-secondary font-medium">Özel Kilit Parolası</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">lock</span>
+<input class="w-full h-11 pl-10 pr-11 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md outline-none" id="sample-password-input" type="password" value="sevgilimle2024"/>
+<button class="absolute right-2 w-8 h-8 flex items-center justify-center text-outline hover:text-on-surface" onclick="const input = document.getElementById('sample-password-input'); input.type = input.type === 'password' ? 'text' : 'password';" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Error State Field -->
+<div class="flex flex-col space-y-1 pt-1">
+<label class="font-label-sm text-label-sm text-error font-medium flex items-center justify-between">
+<span>Ortak E-posta Daveti</span>
+<span class="text-error">Geçersiz adres</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-error text-[20px]">error_outline</span>
+<input class="w-full h-11 pl-10 pr-3 bg-error-container/30 text-error rounded-xl font-body-md text-body-md outline-none shadow-[0_0_0_1.5px_rgba(186,26,26,0.3)]" type="email" value="hatiradefterim@"/>
+</div>
+<span class="font-body-sm text-[11px] text-error pl-1">Lütfen geçerli bir e-posta adresi yazın.</span>
+</div>
+</div>
+<!-- Chips, Toggles & Tags -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<h4 class="font-title-md text-title-md text-on-surface">Etiketler, Çipler ve Geçişler</h4>
+<!-- Chips -->
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm shadow-xs">
+<span class="material-symbols-outlined text-[14px]">diversity_1</span>
+          Ortak
+        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm shadow-xs">
+<span class="material-symbols-outlined text-[14px]">lock_person</span>
+          Kişisel
+        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm shadow-xs">
+<span class="material-symbols-outlined text-[14px]">photo_camera</span>
+          Fotoğraflı
+        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm shadow-xs">
+<span class="material-symbols-outlined text-[14px]">cake</span>
+          Özel Gün
+        </span>
+</div>
+<!-- Toggle & Date label row -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<button class="w-12 h-7 bg-primary rounded-full p-1 relative flex items-center transition-colors shadow-inner" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('bg-surface-variant'); const circle = this.querySelector('div'); circle.classList.toggle('translate-x-5');" type="button">
+<div class="w-5 h-5 bg-white rounded-full shadow-sm transform translate-x-5 transition-transform"></div>
+</button>
+<span class="font-body-md text-body-md text-on-surface font-medium">Birlikte Düzenleme</span>
+</div>
+<!-- Serrated date pill -->
+<div class="px-2.5 py-1 bg-surface-container-high text-on-surface font-label-sm text-label-sm rounded-md shadow-xs">
+          24 EKİM 2024
+        </div>
+</div>
+</div>
+</section>
+<!-- 5. Paper Craft & Skeuomorphic Elements -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">4. Fiziksel Kağıt &amp; Doku Sanatı</h3>
+<span class="font-label-sm text-label-sm text-outline">Modern Skeuomorphism</span>
+</div>
+<!-- Polaroid Specimen with Tilt and Washi Tape -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center">
+<div class="relative w-64 bg-surface-container-lowest p-2.5 pb-6 rounded-md shadow-[0_8px_20px_-4px_rgba(73,60,51,0.12),0_2px_6px_rgba(73,60,51,0.06)] transform rotate-[1.75deg] transition-transform hover:rotate-0">
+<!-- Semi-translucent Washi Tape on top edge -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-[#C9AE91]/60 backdrop-blur-[1px] rotate-[-2deg] shadow-xs"></div>
+<div class="w-full h-56 rounded-xs overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A warm, intimate candid polaroid of two coffee cups and an open handwritten journal on a sunlit rustic wooden terrace, golden hour light, soft film grain, cozy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOwhYh2MLIaucjoFBsqaaF9Tf5CYtHvTLos3oPNFBf7VeqOe2akF_Ose38NGvRtwFbRlI7mnj7BFZeuHsmEKL6TszFwXtDoXjGg4fRXmot7BPpTEomdiin_7_E4swMKlXkeuvX3-OZ7ibyWvi0Xt71MybF-lchMQ0LfaAZBh8RqatIJcYn5ikVzGuVOxfEjyAjLr9t6zlFI5oxsFynrIFkIuHg3R3fHmTg_hSBe5Lj"/>
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+</div>
+<div class="pt-3 px-1 flex flex-col items-center text-center">
+<span class="font-headline-sm text-headline-sm text-[#493C33] italic leading-tight">
+            Gün batarken deniz kokusu...
+          </span>
+<span class="font-label-sm text-label-sm text-outline pt-1">Kaş, Eylül 2023</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant pt-3">Polaroid Çerçeve (+1.75° Mikro Eğim &amp; Washi Bant)</span>
+</div>
+<!-- Notebook Texture Swatches -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<h4 class="font-title-md text-title-md text-on-surface">Defter Cilt Kapak Dokuları</h4>
+<div class="grid grid-cols-3 gap-2">
+<!-- Warm Leather -->
+<div class="flex flex-col items-center p-2 rounded-xl bg-[#523B33] text-surface-container-lowest shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-[#3E2922] shadow-inner mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-[#C5A572]">bookmark</span>
+</div>
+<span class="font-label-lg text-label-lg font-medium">Sıcak Deri</span>
+<span class="font-label-sm text-[10px] text-surface-container-lowest/70">Kabartma Doku</span>
+</div>
+<!-- Natural Linen -->
+<div class="flex flex-col items-center p-2 rounded-xl bg-[#E8DEC8] text-[#493C33] shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-[#DDD0B5] shadow-inner mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-[#705b42]">texture</span>
+</div>
+<span class="font-label-lg text-label-lg font-medium">Doğal Keten</span>
+<span class="font-label-sm text-[10px] text-[#705b42]">Keten Örgü</span>
+</div>
+<!-- Kraft Paper -->
+<div class="flex flex-col items-center p-2 rounded-xl bg-[#C7A779] text-[#241912] shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-[#B5915F] shadow-inner mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-[#241912]">layers</span>
+</div>
+<span class="font-label-lg text-label-lg font-medium">Kraft Kağıt</span>
+<span class="font-label-sm text-[10px] text-[#241912]/80">Geri Dönüşümlü</span>
+</div>
+</div>
+</div>
+<!-- Floating Glassmorphism Toolbar Specimen -->
+<div class="relative bg-surface-container-low rounded-xl p-space-lg flex flex-col items-center justify-center overflow-hidden">
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(#8a4853_1px,transparent_1px)] [background-size:12px_12px]"></div>
+<!-- Frosted Floating Dock -->
+<div class="relative z-10 w-full max-w-[280px] px-3 py-2.5 bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-[0_8px_24px_rgba(73,60,51,0.12)] flex items-center justify-around">
+<button class="w-10 h-10 rounded-xl flex items-center justify-center text-primary bg-primary-fixed/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[22px]">draw</span>
+</button>
+<button class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[22px]">add_a_photo</span>
+</button>
+<button class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[22px]">loyalty</span>
+</button>
+<button class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[22px]">mic</span>
+</button>
+</div>
+<span class="relative z-10 font-label-sm text-label-sm text-outline pt-3">Yüzen Buzlu Cam Dock (Frosted Glassmorphism)</span>
+</div>
+<!-- Claymorphism 3D Sticker Badge -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<h4 class="font-title-md text-title-md text-on-surface">Kil &amp; Mum Mühür (Claymorphism 3D)</h4>
+<div class="flex items-center justify-around py-2">
+<!-- Wax Seal 1 -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-[#B76E79] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.6),inset_-3px_-3px_5px_rgba(73,60,51,0.25),0_6px_12px_rgba(183,110,121,0.3)] flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold pt-2">Kalp Mührü</span>
+<span class="font-body-sm text-[10px] text-outline">Kırmızı Balmumu</span>
+</div>
+<!-- Wax Seal 2 -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-[#C5A572] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.7),inset_-3px_-3px_5px_rgba(73,60,51,0.3),0_6px_12px_rgba(197,165,114,0.35)] flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold pt-2">Varak Yıldız</span>
+<span class="font-body-sm text-[10px] text-outline">Yıldönümü Özel</span>
+</div>
+<!-- Wax Seal 3 -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-[#829478] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.65),inset_-3px_-3px_5px_rgba(73,60,51,0.25),0_6px_12px_rgba(130,148,120,0.3)] flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">nature</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold pt-2">Bozcaada Hatırası</span>
+<span class="font-body-sm text-[10px] text-outline">Preslenmiş Yaprak</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Design Rules & Specs -->
+<section class="bg-surface-container-high rounded-xl p-space-md shadow-sm space-y-space-sm text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">verified</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">5. Tasarım Kuralları &amp; Şartname</h3>
+</div>
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Grid Ritmi</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">4px / 8px</span>
+<span class="font-body-sm text-body-sm text-outline">Modüler aralık ölçeği</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Dokunma Hedefi</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">44 x 44px</span>
+<span class="font-body-sm text-body-sm text-outline">Minimum ergonomi</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Köşe Yuvarlaklığı</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">12 - 24px</span>
+<span class="font-body-sm text-body-sm text-outline">Organik kart kenarı</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Kontrast Oranı</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">WCAG AA</span>
+<span class="font-body-sm text-body-sm text-outline">4.5:1 Minimum metin</span>
+</div>
+</div>
+<!-- Atelier Sign-off Badge -->
+<div class="mt-3 pt-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Hatıra Defterim Atelier Design System</span>
+</div>
+<span class="font-label-sm text-[11px] font-semibold text-primary uppercase">v2024.11</span>
+</div>
+</section>
+</div></main></body></html>
