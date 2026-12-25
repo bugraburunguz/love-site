@@ -132,7 +132,7 @@
   width: 44px;
   height: 44px;
   object-fit: cover;
-  border: 3px solid var(--frame-paper, #fffdf9);
+  border: 3px solid var(--frame-paper, #fffaf2);
   border-bottom-width: 8px;
   margin-left: -10px;
   transform: rotate(var(--tilt, 0deg));
@@ -320,7 +320,7 @@
   width: 76%;
   height: 76%;
   object-fit: cover;
-  border: clamp(2px, 0.6vw, 4px) solid var(--frame-paper, #fffdf9);
+  border: clamp(2px, 0.6vw, 4px) solid var(--frame-paper, #fffaf2);
   border-bottom-width: clamp(5px, 1.4vw, 9px);
   box-shadow: var(--ui-shadow-keepsake);
   filter: var(--media-filter);
@@ -594,7 +594,7 @@ textarea.day-note__text::placeholder {
   padding: 0.625rem 0.75rem;
   border-radius: var(--ui-radius-md);
   background: var(--ui-surface-sunk);
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover);
 }
 
 .special-days__list li > :first-child { grid-area: icon; }

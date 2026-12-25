@@ -186,7 +186,7 @@
   height: 44px;
   border-radius: var(--ui-radius-md);
   background: var(--ui-primary-soft);
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover);
   font-size: 1.25rem;
 }
 

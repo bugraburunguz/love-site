@@ -9,6 +9,11 @@ const theme: ThemeDef = {
     hand: '\'Caveat\', \'Comic Sans MS\', cursive',
     load: () =>
       Promise.all([
+        // 500 and 500 italic were loaded statically for the app chrome before LS-25; the theme's own pages still draw them
+        import('@fontsource/playfair-display/latin-500.css'),
+        import('@fontsource/playfair-display/latin-ext-500.css'),
+        import('@fontsource/playfair-display/latin-500-italic.css'),
+        import('@fontsource/playfair-display/latin-ext-500-italic.css'),
         import('@fontsource/playfair-display/latin-600.css'),
         import('@fontsource/playfair-display/latin-ext-600.css'),
       ]),

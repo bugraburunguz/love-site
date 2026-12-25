@@ -180,7 +180,7 @@
   color: var(--ui-ink-muted);
 }
 
-/* the burgundy cover panel (sign-in): stays burgundy in dark mode too, like real bookcloth */
+/* the brown cover panel (sign-in): stays brown in dark mode too, like real bookcloth */
 .auth__cover {
   position: relative;
   display: flex;
@@ -191,26 +191,26 @@
   padding: 2.5rem clamp(1.25rem, 4vw, 3rem);
   background:
     radial-gradient(circle at 1px 1px, rgba(255, 235, 220, 0.09) 1px, transparent 0) 0 0 / 18px 18px,
-    linear-gradient(160deg, #6e2633, #4c1621);
-  color: #f6e3d6;
+    linear-gradient(160deg, #795244, #5e4033);
+  color: #fffaf2;
 }
 
 .auth__cover h1 {
   font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.25rem);
   line-height: 1.05;
-  color: #fff3ea;
+  color: #fffaf2;
 }
 
 .auth__cover h1 em {
   display: block;
   font-weight: 500;
-  color: #f2c9cf;
+  color: #fffaf2;
 }
 
 .auth__cover p {
   max-width: 34ch;
   margin: 0;
-  color: rgba(246, 227, 214, 0.85);
+  color: #fffaf2;
 }
 
 .auth__seal {
@@ -220,14 +220,14 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #b98b4e, #7a5524);
+  background: radial-gradient(circle at 35% 30%, #c5a572, #8a6a3a);
   color: #fff3dc;
   font-size: 1.5rem;
   box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
 .auth__cover .ui-eyebrow {
-  color: #f2c9cf;
+  color: #fffaf2;
 }
 
 @media (max-width: 879px) {
@@ -453,15 +453,15 @@
   display: grid;
   grid-template-columns: 1fr;
   border-radius: var(--ui-radius-lg);
-  background: #fbf5ec;
+  background: #fffaf2; /* a paper spread stays light in dark mode */
   box-shadow: var(--ui-shadow-raised);
-  color: #4a3426;
+  color: #493c33;
 }
 
 @media (min-width: 720px) {
   .landing__spread {
     grid-template-columns: 1fr 1fr;
-    background: linear-gradient(90deg, #fbf5ec 49.4%, #e9dccb 50%, #fbf5ec 50.6%);
+    background: linear-gradient(90deg, #fffaf2 49.4%, #ded2c3 50%, #fffaf2 50.6%);
   }
 }
 
@@ -480,14 +480,14 @@
   font-size: var(--ui-text-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8a6f5f;
+  color: #756459;
 }
 
 .landing__page h3 {
   font-family: var(--ui-font-display);
   font-style: italic;
   font-size: 1.5rem;
-  color: #5d1825;
+  color: #6b4739;
 }
 
 .landing__page p {
@@ -495,7 +495,7 @@
   font-family: var(--ui-font-hand);
   font-size: 1.3rem;
   line-height: 1.35;
-  color: #5c4436;
+  color: #4b3733;
 }
 
 .landing__page .ui-polaroid {
@@ -576,7 +576,7 @@
   height: 44px;
   border-radius: var(--ui-radius-md);
   background: var(--ui-primary-soft);
-  color: var(--ui-primary);
+  color: var(--ui-primary-hover);
   font-size: 1.25rem;
 }
 
@@ -626,7 +626,7 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   border-radius: 4px 12px 12px 4px;
-  background: var(--cover, #7a2e3a);
+  background: var(--cover, var(--ui-primary));
   box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.18), var(--ui-shadow-keepsake);
 }
 

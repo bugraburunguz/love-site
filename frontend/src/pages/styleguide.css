@@ -77,18 +77,7 @@
   border: 1px solid var(--ui-border);
 }
 
-.sg__chip--bg { background: var(--ui-bg); }
-.sg__chip--surface { background: var(--ui-surface); }
-.sg__chip--surface-sunk { background: var(--ui-surface-sunk); }
-.sg__chip--ink { background: var(--ui-ink); }
-.sg__chip--ink-muted { background: var(--ui-ink-muted); }
-.sg__chip--primary { background: var(--ui-primary); }
-.sg__chip--primary-soft { background: var(--ui-primary-soft); }
-.sg__chip--accent { background: var(--ui-accent); }
-.sg__chip--gold { background: var(--ui-gold); }
-.sg__chip--border { background: var(--ui-border); }
-.sg__chip--danger { background: var(--ui-danger); }
-.sg__chip--success { background: var(--ui-success); }
+/* each swatch sets its own background from the token it names (StyleGuidePage) */
 
 .sg__polaroids {
   display: flex;
